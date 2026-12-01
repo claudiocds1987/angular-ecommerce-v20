@@ -1,0 +1,53 @@
+<mat-card appearance="outlined" class="p-4">
+  <div class="mb-4">
+    <h2 class="m-0 text-xl font-semibold">Mis compras</h2>
+    <p class="m-0 text-sm text-gray-500">
+      Revisá tu historial y encontrá productos comprados anteriormente.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <!-- Buscar por título -->
+    <mat-form-field appearance="outline">
+      <mat-label>Producto</mat-label>
+      <input matInput placeholder="Buscar..." [formField]="filterForm.search" />
+    </mat-form-field>
+
+    <!-- Categoría -->
+    <mat-form-field appearance="outline">
+      <mat-label>Categoría</mat-label>
+      <mat-select [formField]="filterForm.categoryId">
+        <mat-option [value]="null">Todas</mat-option>
+        @for (category of categories(); track category.id) {
+          <mat-option [value]="category.id">
+            {{ category.name }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Fecha desde -->
+    <mat-form-field appearance="outline">
+      <mat-label>Desde</mat-label>
+      <input matInput type="date" [formField]="filterForm.dateFrom" />
+    </mat-form-field>
+
+    <!-- Fecha hasta -->
+    <mat-form-field appearance="outline">
+      <mat-label>Hasta</mat-label>
+      <input matInput type="date" [formField]="filterForm.dateTo" />
+    </mat-form-field>
+  </div>
+
+  <div class="mt-2 flex justify-end">
+    <button
+      mat-stroked-button
+      color="primary"
+      type="button"
+      (click)="resetFilters()"
+      [disabled]="!isReadyToReset()"
+    >
+      Limpiar filtros
+    </button>
+  </div>
+</mat-card>
