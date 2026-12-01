@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { PurchasesStore } from '@features/purchases/store/purchases.store';
@@ -9,15 +9,13 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { CategoryStore } from '@features/categories/state/category.store';
 
-import { debounceTime, distinctUntilChanged, skip } from 'rxjs';
-import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { form, FormField } from '@angular/forms/signals';
-
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ProductDetail } from '@pages/product-detail/product-detail';
 import { AuthStore } from '@features/auth/state/auth.store';
 import { PurchaseCard } from './purchase-card/purchase-card';
+import { FilterPurchase } from './filter-purchase/filter-purchase';
+import { PurchaseFiltersValue } from '@features/purchases/models/purchase-filter-values.model';
 
 @Component({
   standalone: true,
@@ -28,10 +26,10 @@ import { PurchaseCard } from './purchase-card/purchase-card';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
-    FormField,
     MatButtonModule,
     MatDialogModule,
     PurchaseCard,
+    FilterPurchase,
   ],
   selector: 'app-user-purchases',
   styleUrl: './user-purchases.scss',
@@ -43,7 +41,6 @@ export class UserPurchases {
   readonly categoryStore = inject(CategoryStore);
   readonly authStore = inject(AuthStore);
 
-  private readonly destroyRef = inject(DestroyRef);
   private _matDialog = inject(MatDialog);
 
   // Obteniendo el id del usuario desde el AuthStore. Si no hay usuario, se asigna 0 como valor por defecto.
@@ -52,47 +49,16 @@ export class UserPurchases {
   readonly purchases = this.purchasesStore.items;
   readonly categories = this.categoryStore.items;
 
-  readonly filtersModel = signal({
-    search: '',
-    categoryId: null as number | null,
-    dateFrom: '',
-    dateTo: '',
-  });
-
-  readonly filtersForm = form(this.filtersModel);
-
   constructor() {
     this.categoryStore.loadAll();
-
-    // 1. Carga inicial inmediata sin esperar el debounce
     this.purchasesStore.loadMyPurchases({ userId: this.userId });
-
-    // 2. Escucha cambios posteriores en los filtros con debounce
-    toObservable(this.filtersModel)
-      .pipe(
-        skip(1),
-        debounceTime(400),
-        distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)),
-        takeUntilDestroyed(this.destroyRef),
-      )
-      .subscribe((filters) => {
-        this.purchasesStore.updateFilters(this.userId, {
-          search: filters.search.trim() || null,
-          categoryId: filters.categoryId,
-          dateFrom: filters.dateFrom || null,
-          dateTo: filters.dateTo || null,
-        });
-      });
   }
 
-  resetFilters(): void {
-    this.filtersModel.set({
-      search: '',
-      categoryId: null,
-      dateFrom: '',
-      dateTo: '',
-    });
+  onFiltersChange(filters: PurchaseFiltersValue): void {
+    this.purchasesStore.updateFilters(this.userId, filters);
+  }
 
+  onFiltersReset(): void {
     this.purchasesStore.resetFilters(this.userId);
   }
 
