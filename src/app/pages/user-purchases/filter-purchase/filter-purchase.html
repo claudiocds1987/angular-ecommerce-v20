@@ -17,7 +17,7 @@
     <mat-form-field appearance="outline">
       <mat-label>Categoría</mat-label>
       <mat-select [formField]="filterForm.categoryId">
-        <mat-option [value]="null">Todas</mat-option>
+        <mat-option [value]="0">Todas</mat-option>
         @for (category of categories(); track category.id) {
           <mat-option [value]="category.id">
             {{ category.name }}

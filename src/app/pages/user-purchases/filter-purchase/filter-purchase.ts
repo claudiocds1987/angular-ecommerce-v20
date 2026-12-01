@@ -32,7 +32,7 @@ interface PurchaseFiltersFormModel {
 
 const INITIAL_FILTERS: PurchaseFiltersFormModel = {
   search: '',
-  categoryId: null,
+  categoryId: 0,
   dateFrom: '',
   dateTo: '',
 };
@@ -65,7 +65,9 @@ export class FilterPurchase {
   // "isReadyToReset" para habilitar el botón de limpiar filtros, se verifica si el formulario tiene cambios (dirty) y si hay algún valor en los campos de filtro.
   readonly isReadyToReset = computed(() => {
     const { search, categoryId, dateFrom, dateTo } = this.filterModel();
-    const hasValues = Boolean(search.trim() || categoryId !== null || dateFrom || dateTo);
+    const hasValues = Boolean(
+      search.trim() || (categoryId !== null && categoryId !== 0) || dateFrom || dateTo,
+    );
 
     return this.filterForm().dirty() && hasValues;
   });
