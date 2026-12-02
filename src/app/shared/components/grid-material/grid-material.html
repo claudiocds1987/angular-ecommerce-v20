@@ -1,4 +1,4 @@
-<div class="grid-material flex min-h-0 flex-1 flex-col gap-4">
+<div class="grid-material flex min-h-0 w-full min-w-0 flex-1 flex-col gap-4">
   <!-- Toolbar superior para acciones extra (ej. Exportar) -->
   @if (extraActions().length > 0) {
     <div class="grid-material__toolbar flex shrink-0 flex-wrap justify-end gap-2.5 max-sm:justify-center">
@@ -16,10 +16,12 @@
   }
 
   <!-- Contenedor principal de la tabla + paginador -->
-  <div class="grid-material__surface flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border">
+  <div
+    class="grid-material__surface flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden rounded-xl border"
+  >
     <div
       #tableScrollContainer
-      class="grid-material__table-scroll min-h-0 flex-1 overflow-auto"
+      class="grid-material__table-scroll min-h-0 w-full min-w-0 flex-1 overflow-auto"
       (scroll)="onTableScroll($event)"
     >
       <table
@@ -27,7 +29,7 @@
         matSort
         [dataSource]="tableData()"
         (matSortChange)="onSortChange($event)"
-        class="grid-material__table w-full min-w-[50rem]"
+        class="grid-material__table w-max min-w-full"
       >
         <!-- Columnas dinámicas -->
         @for (col of columns(); track col.field) {
