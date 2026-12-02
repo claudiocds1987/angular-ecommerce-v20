@@ -1,0 +1,192 @@
+<div class="grid-material flex min-h-0 flex-1 flex-col gap-4">
+  <!-- Toolbar superior para acciones extra (ej. Exportar) -->
+  @if (extraActions().length > 0) {
+    <div class="grid-material__toolbar flex shrink-0 flex-wrap justify-end gap-2.5 max-sm:justify-center">
+      @for (actionItem of extraActions(); track actionItem.label) {
+        <app-button
+          [variant]="'secondary'"
+          [icon]="actionItem.icon"
+          [iconColor]="actionItem.iconColor"
+          [label]="actionItem.label"
+          [tooltip]="actionItem.tooltip"
+          (click)="actionItem.action()"
+        />
+      }
+    </div>
+  }
+
+  <!-- Contenedor principal de la tabla + paginador -->
+  <div class="grid-material__surface flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border">
+    <div class="grid-material__table-scroll min-h-0 flex-1 overflow-auto">
+      <table
+        mat-table
+        matSort
+        [dataSource]="tableData()"
+        (matSortChange)="onSortChange($event)"
+        class="grid-material__table w-full min-w-[50rem]"
+      >
+        <!-- Columnas dinámicas -->
+        @for (col of columns(); track col.field) {
+          <ng-container
+            [matColumnDef]="col.field"
+            [sticky]="col.sticky ?? false"
+            [stickyEnd]="col.stickyEnd ?? false"
+          >
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              [mat-sort-header]="col.field"
+              [disabled]="!col.sortable"
+              [style.width]="col.width || null"
+              [style.min-width]="col.width || null"
+              [class.text-center]="col.align === 'center'"
+              [class.text-right]="col.align === 'right'"
+              class="grid-material__th"
+            >
+              <span
+                [matTooltip]="col.tooltip ?? ''"
+                [matTooltipDisabled]="!col.tooltip"
+                matTooltipPosition="above"
+              >
+                {{ col.header }}
+              </span>
+            </th>
+
+            <td
+              mat-cell
+              *matCellDef="let row"
+              [style.width]="col.width || null"
+              [style.min-width]="col.width || null"
+              [class.text-center]="col.align === 'center'"
+              [class.text-right]="col.align === 'right'"
+              class="grid-material__td"
+            >
+              @if (loading()) {
+                <div class="grid-material__skeleton h-5 w-full rounded"></div>
+              } @else {
+                @if (getCellTemplate(col); as customTemplate) {
+                  <ng-container
+                    *ngTemplateOutlet="customTemplate; context: getCellContext(row, col)"
+                  />
+                } @else {
+                  @switch (col.type ?? 'text') {
+                    @case ('image') {
+                      <img
+                        [src]="getCellValue(row, col.field)"
+                        [alt]="col.header"
+                        class="grid-material__img inline-block h-10 w-10 rounded-lg object-cover"
+                        (error)="handleImageError($event)"
+                      />
+                    }
+
+                    @case ('badge') {
+                      @let badge = getBadgeConfig(row, col);
+                      <span
+                        [class]="
+                          'grid-material__badge inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium grid-material__badge--' +
+                          badge.severity +
+                          (badge.class ? ' ' + badge.class : '')
+                        "
+                      >
+                        @if (badge.icon) {
+                          <mat-icon class="grid-material__badge-icon">{{ badge.icon }}</mat-icon>
+                        }
+                        <span>{{ badge.label }}</span>
+                      </span>
+                    }
+
+                    @case ('component') {
+                      @if (col.component) {
+                        <ng-container
+                          *ngComponentOutlet="col.component; inputs: getComponentInputs(row, col)"
+                        />
+                      }
+                    }
+
+                    @default {
+                      <span
+                        class="grid-material__cell-text block w-full min-w-0"
+                        [class.grid-material__cell-text--truncate]="col.truncate !== false"
+                        [matTooltip]="getCellText(row, col)"
+                        [matTooltipDisabled]="!getCellText(row, col)"
+                        matTooltipPosition="above"
+                      >
+                        {{ getCellText(row, col) }}
+                      </span>
+                    }
+                  }
+                }
+              }
+            </td>
+          </ng-container>
+        }
+
+        <!-- Columna de acciones (Ellipsis) -->
+        @if (hasActionsColumn()) {
+          <ng-container matColumnDef="__actions" [stickyEnd]="true">
+            <th mat-header-cell *matHeaderCellDef class="grid-material__th w-16 text-center"></th>
+            <td mat-cell *matCellDef="let row" class="grid-material__td w-16 text-center">
+              @if (loading()) {
+                <div class="grid-material__skeleton mx-auto h-8 w-8 rounded-full"></div>
+              } @else {
+                <button
+                  mat-icon-button
+                  type="button"
+                  aria-label="Acciones de fila"
+                  [matMenuTriggerFor]="globalMenu"
+                  (click)="onMenuTriggerClick($event, row)"
+                >
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+              }
+            </td>
+          </ng-container>
+        }
+
+        <!-- Filas -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns(); sticky: true"></tr>
+        <tr
+          mat-row
+          *matRowDef="let row; columns: displayedColumns()"
+          (dblclick)="handleRowDblClick(row)"
+          class="grid-material__row cursor-pointer"
+        ></tr>
+
+        <!-- Estado vacío -->
+        <tr class="mat-row" *matNoDataRow>
+          <td
+            class="grid-material__empty px-4 py-8 text-center text-sm"
+            [attr.colspan]="displayedColumns().length"
+          >
+            {{ emptyMessage() }}
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Paginador -->
+    @if (!isVirtualScroll()) {
+      <mat-paginator
+        class="grid-material__paginator shrink-0 border-t"
+        [length]="effectiveTotalRecords()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="rowsPerPageOptions()"
+        [showFirstLastButtons]="true"
+        (page)="onPageChange($event)"
+      />
+    }
+  </div>
+
+  <!-- Un solo menú global para toda la tabla -->
+  <mat-menu #globalMenu="matMenu">
+    @for (item of activeMenuItems(); track item.label) {
+      <button mat-menu-item type="button" (click)="executeMenuAction(item)">
+        @if (item.icon) {
+          <mat-icon>{{ item.icon }}</mat-icon>
+        }
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </mat-menu>
+</div>
