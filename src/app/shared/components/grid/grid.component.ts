@@ -43,7 +43,6 @@ import { MatButtonModule } from '@angular/material/button';
 //import { Chip, ChipsComponent } from '../chips/chips.component';
 import { FeedbackComponent } from '../feedback/feedback.component';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
-import { ProductAdminStore } from '@features/products/state/product-admin.store';
 
 // --- función para el setear paginador ---
 export function getPaginatorIntl(): MatPaginatorIntl {
@@ -108,7 +107,6 @@ export class GridComponent implements OnInit, AfterViewInit, OnDestroy {
   gridConfigSig = input.required<GridConfiguration>();
   gridDataSig = input.required<GridData[]>();
   isLoadingSig = input.required<boolean>();
-  //chipsSig = input<Chip[]>([]);
 
   @Output() pageChange = new EventEmitter<PageEvent>();
   @Output() sortChange = new EventEmitter<Sort>();
@@ -152,7 +150,6 @@ export class GridComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly ROW_HEIGHT_PIXELS = 40; // Altura de cada fila configurable (ej. 40px) Basado en el cálculo: scrollTop = scrollHeight - clientHeight - (nuevasFilas * altoFila)
   private _changeDetectorRef = inject(ChangeDetectorRef);
   private _searchInputSubject = new Subject<string>();
-  private _productAdminStore = inject(ProductAdminStore);
 
   constructor() {
     // Inicialización del Effect para leer cambios en signal data y loading:

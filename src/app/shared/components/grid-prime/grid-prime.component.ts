@@ -1,12 +1,4 @@
-import {
-  Component,
-  input,
-  output,
-  computed,
-  ViewChild,
-  ElementRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, input, output, computed, ChangeDetectionStrategy } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
 import { TableModule, TableLazyLoadEvent, SortIcon } from 'primeng/table';
@@ -69,8 +61,6 @@ export class GridPrimeComponent<TData, TAction> {
   elipsisActions = input<GridElipsis<TAction>[]>([]);
   extraActions = input<GridExtraAction[]>([]);
   emptyMessage = input<string>('No se encontraron resultados');
-
-  //showExport = input<boolean>(false);
 
   // Outputs
   queryParamsChange = output<GridQueryParams>();
