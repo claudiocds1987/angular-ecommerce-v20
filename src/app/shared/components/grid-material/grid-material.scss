@@ -1,0 +1,182 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  // Paleta de colores centralizada del componente
+  --grid-surface-bg: #ffffff;
+  --grid-border-color: #e2e8f0;
+  --grid-header-bg: #f8fafc;
+  --grid-header-text: #334155;
+  --grid-row-bg: #ffffff;
+  --grid-row-hover-bg: #f1f5f9;
+  --grid-text-primary: #0f172a;
+  --grid-text-secondary: #64748b;
+  --grid-skeleton-base: #e2e8f0;
+  --grid-skeleton-shine: #f8fafc;
+
+  // Badges / pills semánticos
+  --grid-badge-success-bg: #dcfce7;
+  --grid-badge-success-text: #15803d;
+  --grid-badge-success-border: #bbf7d0;
+
+  --grid-badge-info-bg: #dbeafe;
+  --grid-badge-info-text: #1d4ed8;
+  --grid-badge-info-border: #bfdbfe;
+
+  --grid-badge-warn-bg: #fef3c7;
+  --grid-badge-warn-text: #b45309;
+  --grid-badge-warn-border: #fde68a;
+
+  --grid-badge-danger-bg: #fee2e2;
+  --grid-badge-danger-text: #b91c1c;
+  --grid-badge-danger-border: #fecaca;
+
+  --grid-badge-secondary-bg: #ede9fe;
+  --grid-badge-secondary-text: #6d28d9;
+  --grid-badge-secondary-border: #ddd6fe;
+
+  --grid-badge-contrast-bg: #0f172a;
+  --grid-badge-contrast-text: #ffffff;
+  --grid-badge-contrast-border: #0f172a;
+
+  // Tokens de Angular Material Table & Paginator
+  --mat-table-background-color: var(--grid-row-bg);
+  --mat-table-header-headline-color: var(--grid-header-text);
+  --mat-table-row-item-label-text-color: var(--grid-text-primary);
+  --mat-table-row-item-outline-color: var(--grid-border-color);
+  --mat-paginator-container-background-color: var(--grid-surface-bg);
+  --mat-paginator-container-text-color: var(--grid-text-secondary);
+}
+
+.grid-material__surface {
+  background-color: var(--grid-surface-bg);
+  border-color: var(--grid-border-color);
+}
+
+.grid-material__table {
+  background-color: var(--grid-row-bg);
+}
+
+.grid-material__th {
+  background-color: var(--grid-header-bg);
+  color: var(--grid-header-text);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--grid-border-color);
+  white-space: nowrap;
+}
+
+.grid-material__td {
+  color: var(--grid-text-primary);
+  border-bottom-color: var(--grid-border-color);
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+
+.grid-material__row {
+  background-color: var(--grid-row-bg);
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--grid-row-hover-bg);
+  }
+}
+
+.grid-material__cell-text--truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 18rem;
+}
+
+.grid-material__img {
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--grid-border-color);
+}
+
+.grid-material__badge {
+  border: 1px solid transparent;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  &--success {
+    background-color: var(--grid-badge-success-bg);
+    color: var(--grid-badge-success-text);
+    border-color: var(--grid-badge-success-border);
+  }
+
+  &--info {
+    background-color: var(--grid-badge-info-bg);
+    color: var(--grid-badge-info-text);
+    border-color: var(--grid-badge-info-border);
+  }
+
+  &--warn {
+    background-color: var(--grid-badge-warn-bg);
+    color: var(--grid-badge-warn-text);
+    border-color: var(--grid-badge-warn-border);
+  }
+
+  &--danger {
+    background-color: var(--grid-badge-danger-bg);
+    color: var(--grid-badge-danger-text);
+    border-color: var(--grid-badge-danger-border);
+  }
+
+  &--secondary {
+    background-color: var(--grid-badge-secondary-bg);
+    color: var(--grid-badge-secondary-text);
+    border-color: var(--grid-badge-secondary-border);
+  }
+
+  &--contrast {
+    background-color: var(--grid-badge-contrast-bg);
+    color: var(--grid-badge-contrast-text);
+    border-color: var(--grid-badge-contrast-border);
+  }
+}
+
+.grid-material__badge-icon {
+  font-size: 0.95rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  line-height: 0.95rem;
+}
+
+.grid-material__empty {
+  color: var(--grid-text-secondary);
+}
+
+.grid-material__paginator {
+  border-color: var(--grid-border-color);
+  background-color: var(--grid-surface-bg);
+}
+
+.grid-material__skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--grid-skeleton-base) 25%,
+    var(--grid-skeleton-shine) 50%,
+    var(--grid-skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: grid-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes grid-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .grid-material__paginator {
+    --mat-paginator-container-text-size: 0.75rem;
+  }
+}
