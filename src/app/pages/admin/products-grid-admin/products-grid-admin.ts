@@ -19,14 +19,13 @@ import { environment } from '@env/environment';
 
 import { ProductAdminStore } from '@features/products/state/product-admin.store';
 import { GridData } from '@shared/components/grid/models/grid-configuration.model';
-import { GridPrimeComponent } from '@shared/components/grid-prime/grid-prime.component';
+import { GridMaterial } from '@shared/components/grid-material/grid-material';
 import {
   GridColumn,
-  //GridAction,
   GridQueryParams,
   GridElipsis,
   GridExtraAction,
-} from '@shared/components/grid-prime/grid-prime.model';
+} from '@shared/components/grid-material/models';
 
 import { ProductFilterParams } from '@features/products/models/product-filter-params.model';
 import { GridFilterConfig } from '@shared/components/grid/models/grid-filter-configuration.model';
@@ -73,7 +72,7 @@ import { AdminSidebar } from '../admin-sidebar/admin-sidebar';
     Button,
     Breadcrumb,
     AdminSidebar,
-    GridPrimeComponent,
+    GridMaterial,
   ],
   templateUrl: './products-grid-admin.html',
   styleUrl: './products-grid-admin.scss',
@@ -148,24 +147,24 @@ export class ProductsGridAdmin implements OnInit {
 
   totalRecordsSig = computed(() => this.productAdminStore.totalItems());
 
-  // Grid Prime Configuration
-  gridColumns = signal<GridColumn[]>([
-    { field: 'imgUrl', header: '', type: 'image', width: '80px' },
-    { field: 'id', header: 'ID', sortable: true, width: '100px' },
-    { field: 'title', header: 'Título', sortable: true, width: '250px' },
-    { field: 'price', header: 'Precio', sortable: true, width: '120px' },
-    { field: 'discountPercentage', header: 'Desc (%)', sortable: true, width: '120px' },
-    { field: 'finalPrice', header: 'Precio Final', width: '120px' },
-    { field: 'sku', header: 'SKU', sortable: true, width: '150px' },
-    { field: 'stock', header: 'Stock', sortable: true, width: '100px' },
-    { field: 'categoryId', header: 'Categoría', width: '150px' },
-    { field: 'brandId', header: 'Marca', width: '150px' },
+  // Grid Material Configuration
+  gridColumns = signal<GridColumn<GridData>[]>([
+    { field: 'imgUrl', header: '', type: 'image', width: '64px' },
+    { field: 'id', header: 'ID', sortable: true, width: '70px' },
+    { field: 'title', header: 'Título', sortable: true, width: '200px' },
+    { field: 'price', header: 'Precio', sortable: true, width: '95px' },
+    { field: 'discountPercentage', header: 'Desc (%)', sortable: true, width: '95px' },
+    { field: 'finalPrice', header: 'Precio Final', width: '105px' },
+    { field: 'sku', header: 'SKU', sortable: true, width: '130px' },
+    { field: 'stock', header: 'Stock', sortable: true, width: '80px' },
+    { field: 'categoryId', header: 'Categoría', width: '120px' },
+    { field: 'brandId', header: 'Marca', width: '120px' },
     {
       field: 'isActive',
       header: 'Estado',
       type: 'badge',
       sortable: true,
-      width: '100px',
+      width: '110px',
       badgeMappings: {
         true: { label: 'Activo', severity: 'success' },
         false: { label: 'Inactivo', severity: 'danger' },
@@ -198,24 +197,24 @@ export class ProductsGridAdmin implements OnInit {
   elipsisActions = signal<GridElipsis<ProductAdminGrid>[]>([
     {
       label: 'Editar',
-      icon: 'pi pi-pencil',
+      icon: 'edit',
       action: (row: ProductAdminGrid) => this._editProduct(Number(row.id)),
     },
     {
       label: 'Baja',
-      icon: 'pi pi-trash',
+      icon: 'delete',
       action: (row: ProductAdminGrid) => this._confirmDeleteProduct(Number(row.id)),
       visible: (row: ProductAdminGrid) => row['isActive'],
     },
     {
       label: 'Alta',
-      icon: 'pi pi-check-circle',
+      icon: 'check_circle',
       action: (row: ProductAdminGrid) => this._confirmActivateProduct(Number(row.id)),
       visible: (row: ProductAdminGrid) => !row['isActive'],
     },
   ]);
 
-  // onGridQueryParams: Handler del evento (lazyLoad) emitido por <app-grid-prime>.
+  // onGridQueryParams: Handler del evento (queryParamsChange) emitido por <app-grid-material>.
   // Se dispara cuando el paginador o el orden cambian, y calcula
   // pageIndex + pageSize antes de llamar al store.
   onGridQueryParams(event: GridQueryParams): void {

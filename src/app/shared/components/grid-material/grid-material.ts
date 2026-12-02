@@ -2,14 +2,17 @@ import { NgComponentOutlet, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   OnInit,
   TemplateRef,
+  afterRenderEffect,
   computed,
   contentChildren,
   input,
   linkedSignal,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -82,6 +85,9 @@ export class GridMaterial<
 
   // Templates proyectados dinámicamente por columna mediante [appGridCell]
   private readonly cellTemplates = contentChildren(GridCellTemplateDirective);
+  private readonly tableScrollContainer =
+    viewChild<ElementRef<HTMLElement>>('tableScrollContainer');
+  private savedScrollLeft = 0;
 
   // Estado reactivo interno
   readonly isServerMode = computed(() => this.mode() === 'server');
@@ -164,10 +170,31 @@ export class GridMaterial<
     return rows.slice(start, start + this.pageSize());
   });
 
+  constructor() {
+    afterRenderEffect(() => {
+      // Leemos tableData() y loading() para re-aplicar scrollLeft tras cualquier re-render
+      // (ej. transición de datos -> skeleton -> datos al ordenar en modo server)
+      this.tableData();
+      this.loading();
+      const container = this.tableScrollContainer()?.nativeElement;
+      if (container && container.scrollLeft !== this.savedScrollLeft) {
+        container.scrollLeft = this.savedScrollLeft;
+      }
+    });
+  }
+
   ngOnInit(): void {
     if (this.isServerMode()) {
       this.emitQueryParams();
     }
+  }
+
+  onTableScroll(event: Event): void {
+    if (this.loading()) {
+      return;
+    }
+    const target = event.target as HTMLElement;
+    this.savedScrollLeft = target.scrollLeft;
   }
 
   onPageChange(event: PageEvent): void {

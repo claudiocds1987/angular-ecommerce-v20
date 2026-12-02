@@ -56,11 +56,37 @@
   border-color: var(--grid-border-color);
 }
 
-.grid-material__table {
+.grid-material__table-scroll {
+  overflow: auto;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 116, 139, 0.55);
+    border-radius: 9999px;
+
+    &:hover {
+      background-color: rgba(100, 116, 139, 0.8);
+    }
+  }
+}
+
+table.mat-mdc-table.grid-material__table {
   background-color: var(--grid-row-bg);
 }
 
-.grid-material__th {
+tr.mat-mdc-header-row {
+  background-color: var(--grid-header-bg);
+}
+
+th.mat-mdc-header-cell.grid-material__th {
   background-color: var(--grid-header-bg);
   color: var(--grid-header-text);
   font-weight: 600;
@@ -69,14 +95,14 @@
   white-space: nowrap;
 }
 
-.grid-material__td {
+td.mat-mdc-cell.grid-material__td {
   color: var(--grid-text-primary);
   border-bottom-color: var(--grid-border-color);
   padding-top: 0.625rem;
   padding-bottom: 0.625rem;
 }
 
-.grid-material__row {
+tr.mat-mdc-row.grid-material__row {
   background-color: var(--grid-row-bg);
   transition: background-color 0.15s ease;
 
@@ -175,8 +201,57 @@
   }
 }
 
-@media screen and (max-width: 576px) {
-  .grid-material__paginator {
+@media screen and (max-width: 640px) {
+  :host ::ng-deep .grid-material__paginator {
     --mat-paginator-container-text-size: 0.75rem;
+
+    .mat-mdc-paginator-container {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem 0.5rem;
+      padding: 0.5rem;
+      min-height: auto;
+    }
+
+    .mat-mdc-paginator-page-size {
+      margin-right: 0;
+      align-items: center;
+    }
+
+    .mat-mdc-paginator-page-size-label {
+      white-space: nowrap;
+      font-size: 0.75rem;
+    }
+
+    .mat-mdc-paginator-page-size-select {
+      width: 4.25rem;
+      margin: 0 0.25rem;
+    }
+
+    .mat-mdc-paginator-range-actions {
+      flex-wrap: nowrap;
+      justify-content: center;
+    }
+
+    .mat-mdc-paginator-range-label {
+      margin: 0 0.35rem;
+      white-space: nowrap;
+      font-size: 0.75rem;
+    }
+
+    .mat-mdc-icon-button {
+      width: 2rem;
+      height: 2rem;
+      padding: 0.25rem;
+    }
+  }
+}
+
+@media screen and (max-width: 420px) {
+  :host ::ng-deep .grid-material__paginator {
+    .mat-mdc-paginator-navigation-first,
+    .mat-mdc-paginator-navigation-last {
+      display: none;
+    }
   }
 }
