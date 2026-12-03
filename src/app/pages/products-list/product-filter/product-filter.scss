@@ -10,11 +10,20 @@
   width: 100%;
   max-width: 100%;
 
-  --mdc-slider-active-track-color: #4f46e5;
-  --mdc-slider-inactive-track-color: #e0e7ff;
+  --mdc-slider-active-track-color: #ffffff;
+  --mdc-slider-inactive-track-color: rgba(255, 255, 255, 0.35);
+  --mdc-slider-handle-color: #ffffff;
+  --mdc-slider-focus-handle-color: #ffffff;
+  --mdc-slider-hover-handle-color: #ffffff;
   --mdc-slider-active-track-height: 4px;
   --mdc-slider-inactive-track-height: 4px;
   --mat-slider-ripple-color: transparent;
+
+  --mat-slider-active-track-color: #ffffff;
+  --mat-slider-inactive-track-color: rgba(255, 255, 255, 0.35);
+  --mat-slider-handle-color: #ffffff;
+  --mat-slider-focus-handle-color: #ffffff;
+  --mat-slider-hover-handle-color: #ffffff;
 }
 
 .price-slider .mdc-slider__thumb-knob {

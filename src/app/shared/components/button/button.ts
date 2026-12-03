@@ -24,4 +24,8 @@ export class Button {
   iconColor = input<string | undefined>(undefined);
 
   readonly isIconOnly = computed(() => !this.label());
+
+  readonly variantClass = computed(() =>
+    this.variant() === 'secondary' ? 'bg-secondary-color' : '',
+  );
 }

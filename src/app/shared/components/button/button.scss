@@ -7,6 +7,7 @@ button.primary-button {
   &.mat-mdc-button-disabled:disabled,
   &[disabled] {
     background-color: #e2e8f0 !important;
+    background-image: none !important;
     color: #94a3b8 !important;
     cursor: not-allowed !important;
     pointer-events: none !important;
@@ -24,6 +25,7 @@ button.primary-button {
     // hover
     &:hover:not(:disabled):not(.mat-mdc-button-disabled) {
       background-color: #4338ca !important; // hover más oscuro
+      filter: brightness(0.92);
     }
     // disabled
     &:disabled,
@@ -35,11 +37,23 @@ button.primary-button {
   }
 
   &.secondary {
-    color: #3b82f6 !important;
-    background-color: #ffffff !important;
-    border: 1.5px solid #e2e8f0 !important;
+    color: #ffffff !important;
+    border: none;
+    background-color: transparent !important;
+    background-image: linear-gradient(
+      to right,
+      #4f46e5,
+      #7c3aed
+    ) !important; // indigo-600 → violet-600
+    --mat-filled-button-container-color: transparent;
+    // hover combinado con el degradado
     &:hover:not(:disabled):not(.mat-mdc-button-disabled) {
-      background-color: #f8fafc !important;
+      background-image: linear-gradient(
+        to right,
+        #4338ca,
+        #6d28d9
+      ) !important; // indigo-700 → violet-700
+      filter: brightness(1.03);
     }
   }
 }

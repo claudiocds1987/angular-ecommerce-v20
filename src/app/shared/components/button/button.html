@@ -2,7 +2,9 @@
   mat-flat-button
   [type]="type()"
   [disabled]="disabled()"
-  [class]="'primary-button ' + variant() + (isIconOnly() ? ' icon-only-btn' : '')"
+  [class]="
+    'primary-button ' + variant() + ' ' + variantClass() + (isIconOnly() ? ' icon-only-btn' : '')
+  "
   [matTooltip]="tooltip()"
   matTooltipPosition="above"
 >

@@ -84,6 +84,7 @@
   <!-- Footer -->
   <footer class="relative z-20 mt-5">
     <app-button
+      [variant]="'secondary'"
       [label]="'Agregar al carrito'"
       [iconUrl]="'icons/shopping-bag.svg'"
       [disabled]="product().stock === 0"
