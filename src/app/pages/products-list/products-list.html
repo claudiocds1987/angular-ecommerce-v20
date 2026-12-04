@@ -6,10 +6,11 @@
   </aside>
 }
 
+<!-- Botón flotante solo para mobile/tablet -->
 <button
   [hidden]="showFilter()"
   (click)="showFilter.set(true)"
-  class="group bg-primary-color fixed top-100 left-0 z-[100] flex items-center gap-3 rounded-r-2xl border border-l-0 border-gray-200 p-4 text-white hover:pl-6"
+  class="group bg-primary-color fixed top-32 left-0 z-[100] flex items-center gap-3 rounded-r-2xl border border-l-0 border-gray-200 p-4 text-white hover:pl-6 lg:hidden"
 >
   <div class="flex items-center gap-3">
     <svg
@@ -25,39 +26,30 @@
   </div>
 </button>
 
-<!-- @if (carouselProducts().length > 0) {
-  <div class="h-[26rem] w-full px-4 pt-4 md:h-[30rem]">
-    <app-carousel [products]="carouselProducts()" />
-  </div>
-} -->
-
-<div
-  class="relative flex min-h-[250px] flex-col gap-6 bg-gray-50 p-4 lg:min-h-[calc(100vh-170px)] lg:flex-row"
->
+<div class="relative flex min-h-full flex-col bg-gray-50 lg:flex-row">
   <aside
-    class="fixed top-[115px] bottom-0 left-0 z-[80] flex-shrink-0 bg-transparent transition-all duration-500 ease-in-out lg:relative lg:sticky lg:inset-auto lg:top-2 lg:h-[calc(100vh-190px)] lg:self-start"
+    class="fixed top-[115px] bottom-0 left-0 z-[80] flex-shrink-0 transition-all duration-300 ease-in-out lg:static lg:inset-auto lg:translate-x-0 lg:self-stretch lg:opacity-100"
     [class.w-80]="showFilter()"
     [class.w-0]="!showFilter()"
+    [class.lg:w-80]="showFilter()"
+    [class.lg:w-16]="!showFilter()"
     [class.-translate-x-full]="!showFilter()"
     [class.translate-x-0]="showFilter()"
     [class.opacity-0]="!showFilter()"
     [class.opacity-100]="showFilter()"
   >
-    <div
-      class="h-full w-80 overflow-x-hidden rounded-r-2xl transition-all duration-300 lg:h-full lg:rounded-2xl"
-      [class.hidden]="!showFilter()"
-    >
+    <div class="h-full w-full transition-all duration-300 lg:block" [class.hidden]="!showFilter()">
       <app-product-filter
-        class="block h-full overflow-x-hidden"
+        class="block h-full w-full"
         [isFilterVisible]="showFilter()"
-        (toggleSidebar)="showFilter.set(false)"
+        (toggleSidebar)="showFilter.set(!showFilter())"
         (emitFilterChange)="handleFilter($event)"
       >
       </app-product-filter>
     </div>
   </aside>
 
-  <section class="flex flex-1 flex-col" aria-labelledby="products-heading">
+  <section class="flex flex-1 flex-col p-6" aria-labelledby="products-heading">
     <h2 id="products-heading" class="sr-only">Catálogo de Productos</h2>
 
     @if (totalProducts() > 0) {
@@ -123,7 +115,6 @@
       </div>
     }
 
-    <!-- Contenedor dinámico fluido sin número de columnas fijo -->
     <ul
       class="grid list-none grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6 p-0"
       [class.mt-6]="totalProducts() > 0 || isLoading()"

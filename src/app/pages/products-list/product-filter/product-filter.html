@@ -1,367 +1,378 @@
 <div
-  class="filter-scrollbar bg-primary-color flex h-full max-h-full flex-col gap-4 overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl border border-gray-100 p-5 text-white shadow-[0_2px_12px_rgba(0,0,0,0.04)]"
+  class="bg-primary-color flex min-h-full w-full flex-col rounded-none text-white shadow-[0_2px_12px_rgba(0,0,0,0.04)]"
+  [class.px-5]="isFilterVisible"
+  [class.py-4]="isFilterVisible"
+  [class.px-2]="!isFilterVisible"
+  [class.py-5]="!isFilterVisible"
 >
-  <!-- Header: Icon, Filters Title, Reset & Collapse Panel Actions -->
-  <div class="flex items-center justify-between border-b border-gray-100 pb-2">
-    <div class="flex items-center gap-2.5">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-5 w-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="1.8"
-        aria-hidden="true"
-      >
-        <line x1="4" y1="21" x2="4" y2="14" stroke-linecap="round" />
-        <line x1="4" y1="10" x2="4" y2="3" stroke-linecap="round" />
-        <line x1="12" y1="21" x2="12" y2="12" stroke-linecap="round" />
-        <line x1="12" y1="17" x2="12" y2="3" stroke-linecap="round" />
-        <line x1="20" y1="21" x2="20" y2="16" stroke-linecap="round" />
-        <line x1="20" y1="12" x2="20" y2="3" stroke-linecap="round" />
-        <line x1="1" y1="14" x2="7" y2="14" stroke-linecap="round" />
-        <line x1="9" y1="8" x2="15" y2="8" stroke-linecap="round" />
-        <line x1="17" y1="16" x2="23" y2="16" stroke-linecap="round" />
-      </svg>
-      <h2 class="text-base font-bold tracking-tight">Filtro</h2>
-    </div>
-
-    <div class="flex items-center gap-2">
-      <!-- Reset Button -->
-      @if (hasActiveFilters()) {
+  <div
+    class="filter-scrollbar sticky top-3 flex flex-col gap-5 pb-6 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1.5"
+  >
+    @if (!isFilterVisible) {
+      <!-- ==================== VISTA COLAPSADA (RAIL DE ÍCONOS) ==================== -->
+      <div class="flex flex-col items-center gap-4">
         <button
           type="button"
-          (click)="clearFilters()"
-          class="text-primary-color text-xs font-semibold"
+          (click)="emitToggleSidebar()"
+          class="relative flex h-10 w-10 items-center justify-center rounded-lg text-gray-300 transition-colors hover:bg-indigo-600 hover:text-white"
+          title="Expandir filtros"
+          aria-label="Expandir panel de filtros"
         >
-          Reset
+          <mat-icon class="!h-5 !w-5 !text-[20px]">keyboard_double_arrow_right</mat-icon>
+          @if (hasActiveFilters()) {
+            <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-indigo-400"></span>
+          }
         </button>
-      }
 
-      <!-- Collapse Sidebar Button -->
-      <button
-        type="button"
-        (click)="emitToggleSidebar()"
-        class="flex items-center justify-center rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-indigo-600 hover:text-white"
-        title="Colapsar panel de filtros"
-        aria-label="Colapsar panel de filtros"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-4 w-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
+        <div class="h-px w-8 bg-gray-700"></div>
+
+        <!-- 1. Rango de Precio -->
+        <button
+          type="button"
+          (click)="openSectionFromCollapsed('price')"
+          class="relative flex h-10 w-10 items-center justify-center rounded-lg text-gray-300 transition-colors hover:bg-indigo-600 hover:text-white"
+          title="Rango de precio"
+          aria-label="Filtrar por rango de precio"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
-        </svg>
-      </button>
-    </div>
-  </div>
+          <mat-icon class="!w-4.1 !h-4 !text-[18px] !leading-none">monetization_on</mat-icon>
+        </button>
 
-  <div class="flex flex-col gap-4">
-    <!-- Rango de Precio -->
-    <section class="flex flex-col">
-      <button
-        type="button"
-        (click)="togglePriceSection()"
-        class="group flex w-full items-center justify-between py-1 text-left"
-        [attr.aria-expanded]="isPriceExpanded()"
-      >
-        <span class="text-primary-color text-[14px] font-bold"> Rango de precio </span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-gray-600"
-          [class.rotate-180]="isPriceExpanded()"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
+        <!-- 2. Categoría -->
+        <button
+          type="button"
+          (click)="openSectionFromCollapsed('category')"
+          class="relative flex h-10 w-10 items-center justify-center rounded-lg text-gray-300 transition-colors hover:bg-indigo-600 hover:text-white"
+          title="Categoría"
+          aria-label="Filtrar por categoría"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
+          <mat-icon class="!h-5 !w-5 !text-[20px]">grid_view</mat-icon>
+          @if ((filters().categoryIds?.length ?? 0) > 0) {
+            <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-indigo-400"></span>
+          }
+        </button>
 
-      @if (isPriceExpanded()) {
-        <div class="animate-in fade-in pt-1.5 duration-200">
-          <div class="px-1">
-            <mat-slider min="0" max="7000000" step="25" class="price-slider">
-              <input
-                matSliderStartThumb
-                [value]="filters().minPrice"
-                (valueChange)="updatePrice($event, filters().maxPrice ?? 7000000)"
-                aria-label="Precio mínimo"
-              />
-              <input
-                matSliderEndThumb
-                [value]="filters().maxPrice"
-                (valueChange)="updatePrice(filters().minPrice ?? 0, $event)"
-                aria-label="Precio máximo"
-              />
-            </mat-slider>
-          </div>
-          <div class="mt-1 text-[13px] font-semibold tracking-tight">
-            ${{ filters().minPrice ?? 0 }} - ${{ filters().maxPrice ?? 7000000 }}
-          </div>
+        <!-- 3. Marca -->
+        <button
+          type="button"
+          (click)="openSectionFromCollapsed('brand')"
+          class="relative flex h-10 w-10 items-center justify-center rounded-lg text-gray-300 transition-colors hover:bg-indigo-600 hover:text-white"
+          title="Marca"
+          aria-label="Filtrar por marca"
+        >
+          <mat-icon class="!h-5 !w-5 !text-[20px]">sell</mat-icon>
+          @if ((filters().brandIds?.length ?? 0) > 0) {
+            <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-indigo-400"></span>
+          }
+        </button>
+
+        <!-- 4. Rating -->
+        <button
+          type="button"
+          (click)="openSectionFromCollapsed('rating')"
+          class="relative flex h-10 w-10 items-center justify-center rounded-lg text-gray-300 transition-colors hover:bg-indigo-600 hover:text-white"
+          title="Rating"
+          aria-label="Filtrar por rating"
+        >
+          <mat-icon class="!h-5 !w-5 !text-[20px]">star_border</mat-icon>
+          @if (filters().minRating !== null) {
+            <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-amber-400"></span>
+          }
+        </button>
+      </div>
+    } @else {
+      <!-- ==================== VISTA EXPANDIDA ==================== -->
+      <div class="flex items-center justify-between border-b border-gray-700 pb-3">
+        <div class="flex items-center gap-2.5">
+          <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">tune</mat-icon>
+          <h2 class="text-base font-bold tracking-tight">Filtro</h2>
         </div>
-      }
-    </section>
 
-    <!-- Categorías (Múltiples) -->
-    <section class="flex flex-col">
-      <button
-        type="button"
-        (click)="toggleCategorySection()"
-        class="group flex w-full items-center justify-between py-1 text-left"
-        [attr.aria-expanded]="isCategoryExpanded()"
-      >
-        <span class="text-primary-color text-[14px] font-bold"> Categoría </span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-gray-600"
-          [class.rotate-180]="isCategoryExpanded()"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-
-      @if (isCategoryExpanded()) {
-        <div class="animate-in fade-in flex flex-col gap-2 pt-1.5 duration-200">
-          <div class="flex flex-col gap-2">
-            @for (item of this.visibleCategories(); track item.id) {
-              <label
-                class="group flex cursor-pointer items-center justify-between py-0.5 select-none"
-              >
-                <div class="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    class="sr-only"
-                    [checked]="isCategorySelected(item.id)"
-                    (change)="toggleCategory(item.id)"
-                  />
-                  <div
-                    [class]="
-                      isCategorySelected(item.id)
-                        ? 'flex h-4 w-4 items-center justify-center rounded border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all'
-                        : 'flex h-4 w-4 items-center justify-center rounded border border-gray-300 bg-white transition-all group-hover:border-indigo-400'
-                    "
-                  >
-                    @if (isCategorySelected(item.id)) {
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-3 w-3 text-white"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                    }
-                  </div>
-                  <span class="text-xs">
-                    {{ item.name }}
-                  </span>
-                </div>
-
-                <span class="text-xs font-medium text-gray-400 tabular-nums">
-                  {{ (quantityProductsByCategory().find((q) => q.categoryId === item.id)?.totalProducts) ?? 0 }}
-                </span>
-              </label>
-            }
-          </div>
-
-          @if (categoryStore.items().length > 7) {
+        <div class="flex items-center gap-2">
+          @if (hasActiveFilters()) {
             <button
               type="button"
-              (click)="toggleCategoriesExpand()"
-              class="text-primary-color mt-0.5 block text-left text-xs font-medium hover:underline"
+              (click)="clearFilters()"
+              class="text-xs font-semibold text-indigo-400 hover:underline"
             >
-              {{ showAllCategories() ? 'Ver menos' : 'Ver más' }}
+              Reset
             </button>
           }
+
+          <button
+            type="button"
+            (click)="emitToggleSidebar()"
+            class="flex items-center justify-center rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-indigo-600 hover:text-white"
+            title="Colapsar panel de filtros"
+            aria-label="Colapsar panel de filtros"
+          >
+            <mat-icon class="!h-4 !w-4 !text-[18px]">keyboard_double_arrow_left</mat-icon>
+          </button>
         </div>
-      }
-    </section>
+      </div>
 
-    <!-- Marcas (Múltiples) -->
-    <section class="flex flex-col">
-      <button
-        type="button"
-        (click)="toggleBrandsSection()"
-        class="group flex w-full items-center justify-between py-1 text-left"
-        [attr.aria-expanded]="isBrandsExpanded()"
-      >
-        <span class="text-primary-color text-[14px] font-bold"> Marca </span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-gray-600"
-          [class.rotate-180]="isBrandsExpanded()"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
+      <div class="flex flex-col gap-4">
+        <!-- Rango de Precio -->
+        <section class="flex flex-col">
+          <button
+            type="button"
+            (click)="togglePriceSection()"
+            class="group flex w-full items-center justify-between py-1 text-left"
+            [attr.aria-expanded]="isPriceExpanded()"
+          >
+            <span class="flex items-center gap-2 text-[14px] font-bold text-indigo-400">
+              <mat-icon class="!h-5 !w-5 !text-[18px]">monetization_on</mat-icon>
+              Rango de precio
+            </span>
+            <mat-icon
+              class="!h-4 !w-4 !text-[18px] text-gray-400 transition-transform duration-200 group-hover:text-white"
+              [class.rotate-180]="isPriceExpanded()"
+            >
+              expand_more
+            </mat-icon>
+          </button>
 
-      @if (isBrandsExpanded()) {
-        <div class="animate-in fade-in flex flex-col gap-2 pt-1.5 duration-200">
-          <div class="flex flex-col gap-2">
-            @for (item of this.visibleBrands(); track item.id) {
-              <label
-                class="group flex cursor-pointer items-center justify-between py-0.5 select-none"
-              >
-                <div class="flex items-center gap-3">
+          @if (isPriceExpanded()) {
+            <div class="animate-in fade-in pt-1.5 duration-200">
+              <div class="px-0">
+                <mat-slider min="0" max="7000000" step="25" class="price-slider">
                   <input
-                    type="checkbox"
-                    class="sr-only"
-                    [checked]="isBrandSelected(item.id)"
-                    (change)="toggleBrand(item.id)"
+                    matSliderStartThumb
+                    [value]="filters().minPrice"
+                    (valueChange)="updatePrice($event, filters().maxPrice ?? 7000000)"
+                    aria-label="Precio mínimo"
                   />
-                  <div
-                    [class]="
-                      isBrandSelected(item.id)
-                        ? 'flex h-4 w-4 items-center justify-center rounded border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all'
-                        : 'flex h-4 w-4 items-center justify-center rounded border border-gray-300 bg-white transition-all group-hover:border-indigo-400'
-                    "
-                  >
-                    @if (isBrandSelected(item.id)) {
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-3 w-3 text-white"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                    }
-                  </div>
-                  <span [class]="'text-xs'">
-                    {{ item.name }}
-                  </span>
-                </div>
-
-                <span class="text-xs font-medium text-gray-400 tabular-nums">
-                  {{ (quantityProductsByBrand().find((q) => q.brandId === item.id)?.totalProducts) ?? 0 }}
-                </span>
-              </label>
-            }
-          </div>
-
-          @if (brandStore.items().length > 7) {
-            <button
-              type="button"
-              (click)="toggleBrandsExpand()"
-              class="text-primary-color mt-0.5 block text-left text-xs font-medium hover:underline"
-            >
-              {{ showAllBrands() ? 'Ver menos' : 'Ver más' }}
-            </button>
+                  <input
+                    matSliderEndThumb
+                    [value]="filters().maxPrice"
+                    (valueChange)="updatePrice(filters().minPrice ?? 0, $event)"
+                    aria-label="Precio máximo"
+                  />
+                </mat-slider>
+              </div>
+              <div class="mt-1 text-[13px] font-semibold tracking-tight">
+                ${{ filters().minPrice ?? 0 }} - ${{ filters().maxPrice ?? 7000000 }}
+              </div>
+            </div>
           }
-        </div>
-      }
-    </section>
+        </section>
 
-    <!-- Ratings -->
-    <section class="flex flex-col pb-6">
-      <button
-        type="button"
-        (click)="toggleRatingsSection()"
-        class="group flex w-full items-center justify-between py-1 text-left"
-        [attr.aria-expanded]="isRatingsExpanded()"
-      >
-        <span class="text-primary-color text-[14px] font-bold"> Rating </span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-gray-600"
-          [class.rotate-180]="isRatingsExpanded()"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-
-      @if (isRatingsExpanded()) {
-        <div class="animate-in fade-in flex flex-col gap-2 pt-1.5 pb-2 duration-200">
-          @for (option of ratingOptions(); track option.stars) {
-            <label
-              class="group flex cursor-pointer items-center justify-between py-0.5 select-none"
+        <!-- Categorías (Múltiples) -->
+        <section class="flex flex-col">
+          <button
+            type="button"
+            (click)="toggleCategorySection()"
+            class="group flex w-full items-center justify-between py-1 text-left"
+            [attr.aria-expanded]="isCategoryExpanded()"
+          >
+            <span class="flex items-center gap-2 text-[14px] font-bold text-indigo-400">
+              <mat-icon class="!h-4 !w-4 !text-[18px]">grid_view</mat-icon>
+              Categoría
+            </span>
+            <mat-icon
+              class="!h-4 !w-4 !text-[18px] text-gray-400 transition-transform duration-200 group-hover:text-white"
+              [class.rotate-180]="isCategoryExpanded()"
             >
-              <div class="flex items-center gap-3">
-                <input
-                  type="checkbox"
-                  class="sr-only"
-                  [checked]="isRatingSelected(option.stars)"
-                  (change)="toggleRating(option.stars)"
-                />
-                <div
-                  [class]="
-                    isRatingSelected(option.stars)
-                      ? 'flex h-4 w-4 items-center justify-center rounded border border-indigo-600 bg-indigo-600 shadow-sm transition-all'
-                      : 'flex h-4 w-4 items-center justify-center rounded border border-gray-300 bg-white transition-all group-hover:border-indigo-400'
-                  "
-                >
-                  @if (isRatingSelected(option.stars)) {
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-3 w-3 text-white"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  }
-                </div>
+              expand_more
+            </mat-icon>
+          </button>
 
-                <div class="flex items-center gap-0.5">
-                  @for (star of [1, 2, 3, 4, 5]; track star) {
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-3.5 w-3.5"
-                      [class]="
-                        star <= option.stars
-                          ? 'fill-amber-400 text-amber-400'
-                          : 'fill-gray-300 text-gray-300'
-                      "
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+          @if (isCategoryExpanded()) {
+            <div class="animate-in fade-in flex flex-col gap-2 pt-1.5 duration-200">
+              <div class="flex flex-col gap-2">
+                @for (item of visibleCategories(); track item.id) {
+                  <label
+                    class="group flex cursor-pointer items-center justify-between py-0.5 select-none"
+                  >
+                    <div class="flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        class="sr-only"
+                        [checked]="isCategorySelected(item.id)"
+                        (change)="toggleCategory(item.id)"
                       />
-                    </svg>
-                  }
-                  @if (option.label) {
-                    <span class="ml-1.5 text-xs font-normal">{{ option.label }}</span>
-                  }
-                </div>
+                      <div
+                        [class]="
+                          isCategorySelected(item.id)
+                            ? 'flex h-4 w-4 items-center justify-center rounded border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all'
+                            : 'flex h-4 w-4 items-center justify-center rounded border border-gray-300 bg-white transition-all group-hover:border-indigo-400'
+                        "
+                      >
+                        @if (isCategorySelected(item.id)) {
+                          <mat-icon class="!h-3 !w-3 !text-[13px] !leading-none text-white"
+                            >check</mat-icon
+                          >
+                        }
+                      </div>
+                      <span class="text-xs">{{ item.name }}</span>
+                    </div>
+
+                    <span class="text-xs font-medium text-gray-400 tabular-nums">
+                      {{
+                        quantityProductsByCategory().find((q) => q.categoryId === item.id)
+                          ?.totalProducts ?? 0
+                      }}
+                    </span>
+                  </label>
+                }
               </div>
 
-              <span class="text-xs font-medium text-gray-400 tabular-nums">
-                {{ option.count }}
-              </span>
-            </label>
+              @if (categoryStore.items().length > 7) {
+                <button
+                  type="button"
+                  (click)="toggleCategoriesExpand()"
+                  class="mt-0.5 block text-left text-xs font-medium text-indigo-400 hover:underline"
+                >
+                  {{ showAllCategories() ? 'Ver menos' : 'Ver más' }}
+                </button>
+              }
+            </div>
           }
-        </div>
-      }
-    </section>
+        </section>
+
+        <!-- Marcas (Múltiples) -->
+        <section class="flex flex-col">
+          <button
+            type="button"
+            (click)="toggleBrandsSection()"
+            class="group flex w-full items-center justify-between py-1 text-left"
+            [attr.aria-expanded]="isBrandsExpanded()"
+          >
+            <span class="flex items-center gap-2 text-[14px] font-bold text-indigo-400">
+              <mat-icon class="!h-4 !w-4 !text-[18px]">sell</mat-icon>
+              Marca
+            </span>
+            <mat-icon
+              class="!h-4 !w-4 !text-[18px] text-gray-400 transition-transform duration-200 group-hover:text-white"
+              [class.rotate-180]="isBrandsExpanded()"
+            >
+              expand_more
+            </mat-icon>
+          </button>
+
+          @if (isBrandsExpanded()) {
+            <div class="animate-in fade-in flex flex-col gap-2 pt-1.5 duration-200">
+              <div class="flex flex-col gap-2">
+                @for (item of visibleBrands(); track item.id) {
+                  <label
+                    class="group flex cursor-pointer items-center justify-between py-0.5 select-none"
+                  >
+                    <div class="flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        class="sr-only"
+                        [checked]="isBrandSelected(item.id)"
+                        (change)="toggleBrand(item.id)"
+                      />
+                      <div
+                        [class]="
+                          isBrandSelected(item.id)
+                            ? 'flex h-4 w-4 items-center justify-center rounded border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all'
+                            : 'flex h-4 w-4 items-center justify-center rounded border border-gray-300 bg-white transition-all group-hover:border-indigo-400'
+                        "
+                      >
+                        @if (isBrandSelected(item.id)) {
+                          <mat-icon class="!h-3 !w-3 !text-[13px] !leading-none text-white"
+                            >check</mat-icon
+                          >
+                        }
+                      </div>
+                      <span class="text-xs">{{ item.name }}</span>
+                    </div>
+
+                    <span class="text-xs font-medium text-gray-400 tabular-nums">
+                      {{
+                        quantityProductsByBrand().find((q) => q.brandId === item.id)
+                          ?.totalProducts ?? 0
+                      }}
+                    </span>
+                  </label>
+                }
+              </div>
+
+              @if (brandStore.items().length > 7) {
+                <button
+                  type="button"
+                  (click)="toggleBrandsExpand()"
+                  class="mt-0.5 block text-left text-xs font-medium text-indigo-400 hover:underline"
+                >
+                  {{ showAllBrands() ? 'Ver menos' : 'Ver más' }}
+                </button>
+              }
+            </div>
+          }
+        </section>
+
+        <!-- Ratings -->
+        <section class="flex flex-col pb-6">
+          <button
+            type="button"
+            (click)="toggleRatingsSection()"
+            class="group flex w-full items-center justify-between py-1 text-left"
+            [attr.aria-expanded]="isRatingsExpanded()"
+          >
+            <span class="flex items-center gap-2 text-[14px] font-bold text-indigo-400">
+              <mat-icon class="!h-4 !w-4 !text-[18px]">star_border</mat-icon>
+              Rating
+            </span>
+            <mat-icon
+              class="!h-4 !w-4 !text-[18px] text-gray-400 transition-transform duration-200 group-hover:text-white"
+              [class.rotate-180]="isRatingsExpanded()"
+            >
+              expand_more
+            </mat-icon>
+          </button>
+
+          @if (isRatingsExpanded()) {
+            <div class="animate-in fade-in flex flex-col gap-2 pt-1.5 pb-2 duration-200">
+              @for (option of ratingOptions(); track option.stars) {
+                <label
+                  class="group flex cursor-pointer items-center justify-between py-0.5 select-none"
+                >
+                  <div class="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      class="sr-only"
+                      [checked]="isRatingSelected(option.stars)"
+                      (change)="toggleRating(option.stars)"
+                    />
+                    <div
+                      [class]="
+                        isRatingSelected(option.stars)
+                          ? 'flex h-4 w-4 items-center justify-center rounded border border-indigo-600 bg-indigo-600 shadow-sm transition-all'
+                          : 'flex h-4 w-4 items-center justify-center rounded border border-gray-300 bg-white transition-all group-hover:border-indigo-400'
+                      "
+                    >
+                      @if (isRatingSelected(option.stars)) {
+                        <mat-icon class="!h-3 !w-3 !text-[13px] !leading-none text-white"
+                          >check</mat-icon
+                        >
+                      }
+                    </div>
+
+                    <div class="flex items-center gap-0.5">
+                      @for (star of [1, 2, 3, 4, 5]; track star) {
+                        <mat-icon
+                          class="!h-3.5 !w-3.5 !text-[14px] !leading-none"
+                          [class]="star <= option.stars ? 'text-amber-400' : 'text-gray-500'"
+                        >
+                          star
+                        </mat-icon>
+                      }
+                      @if (option.label) {
+                        <span class="ml-1.5 text-xs font-normal">{{ option.label }}</span>
+                      }
+                    </div>
+                  </div>
+
+                  <span class="text-xs font-medium text-gray-400 tabular-nums">
+                    {{ option.count }}
+                  </span>
+                </label>
+              }
+            </div>
+          }
+        </section>
+      </div>
+    }
   </div>
 </div>
