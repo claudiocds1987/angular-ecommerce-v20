@@ -34,7 +34,7 @@
           title="Rango de precio"
           aria-label="Filtrar por rango de precio"
         >
-          <mat-icon class="!w-4.1 !h-4 !text-[18px] !leading-none">monetization_on</mat-icon>
+          <mat-icon class="!h-5 !w-5 !text-[18px] !leading-none">monetization_on</mat-icon>
         </button>
 
         <!-- 2. Categoría -->
@@ -120,7 +120,7 @@
             [attr.aria-expanded]="isPriceExpanded()"
           >
             <span class="flex items-center gap-2 text-[14px] font-bold text-indigo-400">
-              <mat-icon class="!h-5 !w-5 !text-[18px]">monetization_on</mat-icon>
+              <mat-icon class="!h-5 !w-5 !text-[18px] !leading-none">monetization_on</mat-icon>
               Rango de precio
             </span>
             <mat-icon
@@ -353,7 +353,8 @@
                       @for (star of [1, 2, 3, 4, 5]; track star) {
                         <mat-icon
                           class="!h-3.5 !w-3.5 !text-[14px] !leading-none"
-                          [class]="star <= option.stars ? 'text-amber-400' : 'text-gray-500'"
+                          [class.!text-amber-400]="star <= option.stars"
+                          [class.!text-gray-500]="star > option.stars"
                         >
                           star
                         </mat-icon>
