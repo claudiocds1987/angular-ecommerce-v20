@@ -1,72 +1,57 @@
 :host {
-  display: block;
-  height: 100%;
-  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 100%;
   max-width: 100%;
   overflow-x: hidden;
+  border-radius: 0;
 }
 
 .price-slider {
-  width: 100%;
-  max-width: 100%;
+  width: 94%;
+  box-sizing: border-box;
 
-  --mdc-slider-active-track-color: #ffffff;
+  --mdc-slider-active-track-color: #4f46e5;
   --mdc-slider-inactive-track-color: rgba(255, 255, 255, 0.35);
   --mdc-slider-handle-color: #ffffff;
   --mdc-slider-focus-handle-color: #ffffff;
   --mdc-slider-hover-handle-color: #ffffff;
   --mdc-slider-active-track-height: 4px;
   --mdc-slider-inactive-track-height: 4px;
-  --mat-slider-ripple-color: transparent;
+  --mdc-slider-handle-width: 18px;
+  --mdc-slider-handle-height: 18px;
+  --mat-slider-ripple-color: rgba(79, 70, 229, 0.25);
 
-  --mat-slider-active-track-color: #ffffff;
+  --mat-slider-active-track-color: #4f46e5;
   --mat-slider-inactive-track-color: rgba(255, 255, 255, 0.35);
   --mat-slider-handle-color: #ffffff;
   --mat-slider-focus-handle-color: #ffffff;
   --mat-slider-hover-handle-color: #ffffff;
 }
 
-.price-slider .mdc-slider__thumb-knob {
-  background-color: #ffffff;
-  border: 3px solid #4f46e5;
-  box-sizing: border-box;
-  width: 18px;
-  height: 18px;
-  box-shadow: 0 1px 4px rgba(79, 70, 229, 0.25);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.price-slider .mdc-slider__track--active_fill {
-  border-color: #4f46e5;
-}
-
-.price-slider:hover .mdc-slider__thumb-knob {
-  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
-}
-
 .filter-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #94a3b8 #f1f5f9;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
   overflow-x: hidden;
+  border-radius: 0;
 }
 
 .filter-scrollbar::-webkit-scrollbar {
   width: 6px;
-  height: 0px; // Disable horizontal scrollbar horizontal
+  height: 0;
 }
 
 .filter-scrollbar::-webkit-scrollbar-track {
-  background: #f8fafc;
-  border-radius: 9999px;
+  background: transparent;
 }
 
 .filter-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
+  background-color: rgba(255, 255, 255, 0.3);
   border-radius: 9999px;
 }
 
 .filter-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #94a3b8;
+  background-color: rgba(255, 255, 255, 0.5);
 }

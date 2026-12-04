@@ -19,11 +19,12 @@ import { ProductService } from '@features/products/services/product-service';
 import { totalProductsByCategory } from '@features/products/models/total-products-by-category.model';
 import { totalProductsByBrand } from '@features/products/models/total-products-by-brand.model';
 import { totalProductsByRating } from '@features/products/models/total-products-by-rating.model';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-product-filter',
   standalone: true,
-  imports: [ReactiveFormsModule, MatSliderModule],
+  imports: [ReactiveFormsModule, MatSliderModule, MatIconModule],
   templateUrl: './product-filter.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './product-filter.scss',
@@ -62,7 +63,7 @@ export class ProductFilter implements OnInit {
 
   // Toggle secciones colapsables
   isPriceExpanded = signal(true);
-  isCategoryExpanded = signal(true);
+  isCategoryExpanded = signal(false);
   isBrandsExpanded = signal(true);
   isRatingsExpanded = signal(true);
 
@@ -217,6 +218,15 @@ export class ProductFilter implements OnInit {
 
   toggleBrandsExpand() {
     this.showAllBrands.update((v) => !v);
+  }
+
+  // OpenSectionFromCollapsed(): para que, si el usuario hace clic en alguno de los 4 íconos estando colapsado, el panel se abra y despliegue esa sección automáticamente.
+  openSectionFromCollapsed(section: 'price' | 'category' | 'brand' | 'rating') {
+    this.isPriceExpanded.set(section === 'price' ? true : this.isPriceExpanded());
+    this.isCategoryExpanded.set(section === 'category' ? true : this.isCategoryExpanded());
+    this.isBrandsExpanded.set(section === 'brand' ? true : this.isBrandsExpanded());
+    this.isRatingsExpanded.set(section === 'rating' ? true : this.isRatingsExpanded());
+    this.toggleSidebar.emit(true);
   }
 
   private _getTotalProductsByCategory() {
