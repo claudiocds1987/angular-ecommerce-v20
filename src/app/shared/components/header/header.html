@@ -1,5 +1,5 @@
 <header
-  class="bg-primary-color sticky top-0 z-50 flex items-center justify-between border-b border-white/10 px-3 py-2.5 shadow-lg backdrop-blur-md sm:px-8 sm:py-3"
+  class="bg-primary-color sticky top-0 z-50 flex items-center justify-between border-b border-white/10 px-3 py-2.5 shadow-lg backdrop-blur-md sm:px-4 sm:py-3"
 >
   <!-- Marca / Logo -->
   <button
@@ -83,10 +83,12 @@
       <button
         type="button"
         (click)="login()"
-        class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none"
+        class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none sm:px-3"
+        aria-label="Iniciar sesión"
+        title="Iniciar sesión"
       >
-        <span class="material-icons text-base text-slate-300">login</span>
-        <span>Login</span>
+        <span class="material-icons text-lg text-slate-300">person</span>
+        <span class="hidden sm:inline">Login</span>
       </button>
     }
 
