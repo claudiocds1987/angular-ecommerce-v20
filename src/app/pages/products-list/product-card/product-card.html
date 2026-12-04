@@ -1,9 +1,9 @@
 <article
-  class="fade-in-fwd glass-shine group relative flex h-[500px] w-full flex-col rounded-2xl border border-slate-200/50 bg-gradient-to-b from-white/80 to-slate-50/90 p-5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:border-blue-400/50 hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+  class="fade-in-fwd glass-shine bg-primary-color group relative flex h-[500px] w-full flex-col rounded-2xl border border-white/10 p-5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-indigo-400/50 hover:shadow-[0_14px_34px_rgba(0,0,0,0.5)]"
 >
   <!-- Badge de stock -->
   <span
-    class="absolute top-3 right-3 z-20 rounded-md bg-white/90 px-2 py-1 text-[10px] font-bold tracking-widest text-green-600 uppercase shadow-sm backdrop-blur-sm"
+    class="absolute top-7 right-7 z-20 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold tracking-wider text-emerald-400 uppercase backdrop-blur-sm"
   >
     EN STOCK: {{ product().stock }}
   </span>
@@ -11,61 +11,65 @@
   <!-- Imagen con routerLink para posicionamiento SEO -->
   <a
     [routerLink]="['/product', product().id]"
-    class="relative z-10 block aspect-square w-full overflow-hidden rounded-xl bg-slate-100"
+    class="relative z-10 block aspect-square w-full overflow-hidden rounded-xl border border-white/10 bg-white/95"
   >
     <img
       [src]="product().thumbnail"
       [alt]="product().title"
-      class="h-full w-full object-contain p-3 transition-transform duration-700 group-hover:scale-105"
+      class="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
       loading="lazy"
     />
   </a>
 
-  <!-- Información del producto routerLink para posicionamiento SEO -->
+  <!-- Información del producto -->
   <div class="relative z-10 mt-4 flex grow flex-col">
-    <span class="text-[10px] font-bold tracking-widest text-slate-400 uppercase"> Producto </span>
+    <span class="text-[10px] font-bold tracking-widest text-indigo-400/80 uppercase">
+      Producto
+    </span>
 
-    <h3 class="mt-1 line-clamp-2 text-sm leading-tight font-bold text-slate-900">
-      <a [routerLink]="['/product', product().id]" class="transition-colors hover:text-blue-600">
+    <h3 class="mt-1 line-clamp-2 text-sm leading-snug font-bold text-white">
+      <a [routerLink]="['/product', product().id]" class="transition-colors hover:text-indigo-400">
         {{ product().title }}
       </a>
     </h3>
 
     <!-- Botón detalle modal -->
     <button
+      type="button"
       (click)="onViewDetail()"
-      class="mt-2 inline-flex cursor-pointer items-center text-left text-[10px] font-extrabold tracking-tighter text-blue-500 uppercase transition-all hover:translate-x-1 hover:text-blue-700"
+      class="mt-2 inline-flex w-fit cursor-pointer items-center text-left text-[11px] font-bold tracking-wide text-indigo-400 uppercase transition-all hover:translate-x-1 hover:text-indigo-300 focus-visible:ring-2 focus-visible:ring-indigo-400/40 focus-visible:outline-none"
     >
       Ver detalle
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        class="ml-1 h-3 w-3"
+        class="ml-1 h-3.5 w-3.5"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
+        aria-hidden="true"
       >
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
       </svg>
     </button>
 
     <!-- Bloque de precios -->
-    <div class="mt-auto">
+    <div class="mt-auto pt-3">
       @if (product().discountPercentage && product().discountPercentage! > 0) {
-        <span class="mb-0.5 block text-[10px] font-bold text-slate-400">
+        <span class="mb-0.5 block text-[11px] font-medium text-white/60">
           Antes:
           <span class="line-through">
             {{ product().price | currency }}
           </span>
         </span>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2.5">
           <data
             [value]="product().finalPrice || product().price"
-            class="block text-3xl font-bold tracking-tight text-slate-800"
+            class="block text-2xl font-extrabold tracking-tight text-white"
           >
             {{ product().finalPrice || product().price | currency }}
           </data>
           <span
-            class="rounded-full border border-green-200 bg-green-50 px-2 py-0.5 text-[10px] font-black text-green-600 shadow-sm"
+            class="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-emerald-400"
           >
             {{ product().discountPercentage }}% DESC
           </span>
@@ -73,7 +77,7 @@
       } @else {
         <data
           [value]="product().price"
-          class="block text-3xl font-black tracking-tight text-blue-600"
+          class="block text-2xl font-extrabold tracking-tight text-indigo-400"
         >
           {{ product().price | currency }}
         </data>
@@ -82,9 +86,8 @@
   </div>
 
   <!-- Footer -->
-  <footer class="relative z-20 mt-5">
+  <footer class="relative z-20 mt-4">
     <app-button
-      [variant]="'secondary'"
       [label]="'Agregar al carrito'"
       [iconUrl]="'icons/shopping-bag.svg'"
       [disabled]="product().stock === 0"

@@ -1,60 +1,48 @@
 @reference "tailwindcss";
 
 button.primary-button {
-  @apply h-12 w-full rounded-xl tracking-wide transition-all duration-200;
+  @apply h-12 w-full rounded-xl text-sm font-semibold tracking-wide transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none;
 
   &.mat-mdc-button-disabled,
   &.mat-mdc-button-disabled:disabled,
   &[disabled] {
-    background-color: #e2e8f0 !important;
+    background-color: #1e293b !important; // slate-800 apagado
     background-image: none !important;
-    color: #94a3b8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    color: rgba(255, 255, 255, 0.35) !important;
     cursor: not-allowed !important;
     pointer-events: none !important;
   }
 
   &.primary {
-    color: white;
-    //background: linear-gradient(to right, #8b5cf6, #6366f1) !important; // violet-500 → indigo-500
-    background-image:
-      repeating-radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.1), transparent 50px),
-      linear-gradient(to right, #2563eb, #06b6d4);
-    background-size:
-      100px 100px,
-      auto;
-    // hover
-    &:hover:not(:disabled):not(.mat-mdc-button-disabled) {
-      background-color: #4338ca !important; // hover más oscuro
-      filter: brightness(0.92);
+    // Mismo tono que .bg-primary-color (bg-slate-900 -> #0f172a) + estilo del botón del header
+    background-color: #0f172a !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    --mat-filled-button-container-color: #0f172a;
+    --mat-filled-button-label-text-color: #ffffff;
+
+    .mat-icon {
+      color: #cbd5e1; // text-slate-300
     }
-    // disabled
-    &:disabled,
-    &.mat-mdc-button-disabled {
-      background: linear-gradient(to right, #8b5cf6, #6366f1) !important;
-      opacity: 0.4;
-      cursor: not-allowed;
+
+    img {
+      filter: invert(1) brightness(1.1) !important;
+    }
+
+    &:hover:not(:disabled):not(.mat-mdc-button-disabled) {
+      background-color: #1e293b !important; // slate-800, sutil como hover:bg-white/10 sobre slate-900
+      background-image: none !important;
+      border-color: rgba(255, 255, 255, 0.18) !important;
+      color: #ffffff !important;
     }
   }
 
   &.secondary {
     color: #ffffff !important;
     border: none;
-    background-color: transparent !important;
-    background-image: linear-gradient(
-      to right,
-      #4f46e5,
-      #7c3aed
-    ) !important; // indigo-600 → violet-600
     --mat-filled-button-container-color: transparent;
-    // hover combinado con el degradado
-    &:hover:not(:disabled):not(.mat-mdc-button-disabled) {
-      background-image: linear-gradient(
-        to right,
-        #4338ca,
-        #6d28d9
-      ) !important; // indigo-700 → violet-700
-      filter: brightness(1.03);
-    }
   }
 }
 

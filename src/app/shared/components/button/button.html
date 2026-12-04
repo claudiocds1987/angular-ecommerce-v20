@@ -8,12 +8,12 @@
   [matTooltip]="tooltip()"
   matTooltipPosition="above"
 >
-  <div class="flex items-center justify-center gap-2">
+  <div class="flex items-center justify-center gap-1.5">
     @if (iconUrl()) {
-      <img [src]="iconUrl()" class="animate-fade-in h-5 w-5 invert" alt="icon" />
+      <img [src]="iconUrl()" class="animate-fade-in h-5 w-5" alt="icon" />
     }
     @if (icon()) {
-      <mat-icon [style.color]="iconColor()">{{ icon() }}</mat-icon>
+      <mat-icon [style.color]="iconColor() || null">{{ icon() }}</mat-icon>
     }
     @if (label()) {
       <span>{{ label() }}</span>
