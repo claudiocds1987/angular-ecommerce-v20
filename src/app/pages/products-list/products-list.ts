@@ -143,10 +143,9 @@ export class ProductsList implements OnInit {
     });
   }
 
-  /**
-   * Recibe el texto emitido por input-search, lo fusiona con los filtros actuales
-   * y lo envía a handleFilter().
-   */
+  // Recibe el texto emitido por input-search, lo fusiona con los filtros actuales
+  // y lo envía a handleFilter().
+
   onSearchChanged(searchText: string): void {
     const updatedFilters: CustomerProductFilter = {
       ...this.currentFilters(),
