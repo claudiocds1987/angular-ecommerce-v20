@@ -65,6 +65,7 @@ export class ProductsList implements OnInit {
 
   currentPage = signal(1); // Empezamos en la página 1
   showFilter = signal(true);
+  readonly searchTerm = signal<string>(''); // Almacena el texto de búsqueda ingresado en input-search. Se fusiona con los filtros actuales y se envía a handleFilter() para actualizar la lista de productos.
   // Al cargar por primera vez no hay filtros aplicados
   currentFilters = signal<CustomerProductFilter>(createEmptyFilters());
   carouselProducts = signal<Product[]>([]);
@@ -145,14 +146,31 @@ export class ProductsList implements OnInit {
 
   // Recibe el texto emitido por input-search, lo fusiona con los filtros actuales
   // y lo envía a handleFilter().
-
   onSearchChanged(searchText: string): void {
+    this.searchTerm.set(searchText);
+
     const updatedFilters: CustomerProductFilter = {
       ...this.currentFilters(),
-      search: searchText,
+      search: this.searchTerm(),
     };
 
     this.handleFilter(updatedFilters);
+  }
+
+  handleFilter(filters: CustomerProductFilter) {
+    const appliedFilters: CustomerProductFilter = {
+      ...filters,
+      search: this.searchTerm(),
+    };
+
+    this.currentFilters.set(appliedFilters);
+    this.currentPage.set(1);
+
+    this.productStore.searchProducts({
+      filters: appliedFilters,
+      page: 1,
+      size: this.pageSize,
+    });
   }
 
   openDetailModal(productId: number): void {
@@ -193,17 +211,6 @@ export class ProductsList implements OnInit {
           });
         }
       });
-  }
-
-  handleFilter(filters: CustomerProductFilter) {
-    this.currentFilters.set(filters);
-    this.currentPage.set(1);
-
-    this.productStore.searchProducts({
-      filters: filters,
-      page: 1,
-      size: this.pageSize,
-    });
   }
 
   loadMore() {
