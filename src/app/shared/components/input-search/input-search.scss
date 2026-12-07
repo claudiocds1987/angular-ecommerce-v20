@@ -1,0 +1,181 @@
+.app-input-search {
+  display: block;
+  width: 100%;
+
+  --search-bg: #161829;
+  --search-bg-focus: #1a1d33;
+  // Color del borde del botón de filtro (`border-violet-400/45`) solo en reposo
+  --search-border: rgba(167, 139, 250, 0.45);
+  // Tonos propios del input search al interactuar (hover / focus)
+  --search-border-hover: rgba(139, 92, 246, 0.78);
+  --search-border-focus: #a78bfa;
+  --search-glow-hover: 0 0 0 3px rgba(139, 92, 246, 0.14), 0 8px 24px rgba(76, 29, 149, 0.22);
+  --search-glow-focus: 0 0 0 3px rgba(139, 92, 246, 0.24), 0 10px 28px rgba(109, 40, 217, 0.34);
+  // Texto escrito en blanco puro
+  --search-text: #ffffff;
+  --search-placeholder: #94a3b8;
+  --search-icon: #e2e8f0;
+  --search-radius: 14px;
+  --search-height: 54px;
+
+  .app-input-search__field {
+    width: 100%;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+    --mdc-outlined-text-field-container-shape: var(--search-radius);
+    --mdc-outlined-text-field-outline-color: var(--search-border);
+    --mdc-outlined-text-field-hover-outline-color: var(--search-border-hover);
+    --mdc-outlined-text-field-focus-outline-color: var(--search-border-focus);
+    --mdc-outlined-text-field-outline-width: 1.5px;
+    --mdc-outlined-text-field-focus-outline-width: 2px;
+    --mdc-outlined-text-field-label-text-color: var(--search-placeholder);
+    --mdc-outlined-text-field-input-text-color: var(--search-text);
+    --mdc-outlined-text-field-caret-color: #c4b5fd;
+
+    .mat-mdc-text-field-wrapper {
+      min-height: var(--search-height);
+      background-color: var(--search-bg);
+      border-radius: var(--search-radius);
+      padding-inline: 16px;
+      display: flex;
+      align-items: center;
+      transition:
+        background-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .mat-mdc-form-field-infix {
+      min-height: var(--search-height);
+      padding-block: 14px;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    // Estado en reposo (sin interacción): mismo violeta que el borde del filtro
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: var(--search-border) !important;
+      transition:
+        border-color 0.2s ease,
+        border-width 0.2s ease;
+    }
+
+    // Hover: pasa al borde y glow propios del input search
+    &:hover {
+      .mat-mdc-text-field-wrapper {
+        background-color: var(--search-bg-focus);
+        box-shadow: var(--search-glow-hover);
+      }
+
+      .mdc-notched-outline__leading,
+      .mdc-notched-outline__notch,
+      .mdc-notched-outline__trailing {
+        border-color: var(--search-border-hover) !important;
+      }
+    }
+
+    // Focus: pasa al borde y glow propios del input search
+    &.mat-focused,
+    &:focus-within {
+      transform: translateY(-1px);
+
+      .mat-mdc-text-field-wrapper {
+        background-color: var(--search-bg-focus);
+        box-shadow: var(--search-glow-focus);
+      }
+
+      .mdc-notched-outline__leading,
+      .mdc-notched-outline__notch,
+      .mdc-notched-outline__trailing {
+        border-color: var(--search-border-focus) !important;
+        border-width: 2px;
+      }
+    }
+
+    // Fuerza el color blanco del texto tipeado dentro del campo MDC
+    .mat-mdc-input-element,
+    .mdc-text-field__input,
+    input.app-input-search__input {
+      color: var(--search-text) !important;
+      -webkit-text-fill-color: var(--search-text) !important;
+    }
+  }
+
+  .app-input-search__icon {
+    color: var(--search-icon);
+    margin-right: 12px;
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .app-input-search__field.mat-focused .app-input-search__icon,
+  .app-input-search__field:focus-within .app-input-search__icon {
+    color: #c4b5fd;
+    transform: scale(1.05);
+  }
+
+  .app-input-search__input {
+    width: 100%;
+    color: var(--search-text);
+    font-size: 1rem;
+    line-height: 1.4;
+    background: transparent;
+
+    &::placeholder {
+      color: var(--search-placeholder);
+      -webkit-text-fill-color: var(--search-placeholder);
+      opacity: 1;
+    }
+
+    &::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+  }
+
+  .app-input-search__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-left: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.14);
+    color: #cbd5e1;
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
+
+    &:hover {
+      background: rgba(167, 139, 250, 0.28);
+      color: #ffffff;
+    }
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    --search-height: 52px;
+    --search-radius: 12px;
+
+    .app-input-search__input {
+      font-size: 0.95rem;
+    }
+  }
+}

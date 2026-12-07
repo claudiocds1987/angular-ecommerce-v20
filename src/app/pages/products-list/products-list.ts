@@ -7,8 +7,10 @@ import {
   OnInit,
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { distinctUntilChanged } from 'rxjs';
+import { distinctUntilChanged, skip } from 'rxjs';
 import { Title, Meta } from '@angular/platform-browser';
+import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 import { Product } from '@features/products/models/product.model';
 import { ProductCard } from './product-card/product-card';
 import { ProductService } from '@features/products/services/product-service';
@@ -21,14 +23,37 @@ import { CarouselComponent } from '@shared/components/carousel/carousel.componen
 import { ProductStore } from '@features/products/state/product.store';
 import { Button } from '@shared/components/button/button';
 import { ProductDetail } from '@pages/product-detail/product-detail';
-import { MatDialog } from '@angular/material/dialog';
 import { CartService } from '@features/checkout/services/cart-service';
 import { ToastService } from '@shared/services/toast-service';
+import { InputSearch } from '@shared/components/input-search/input-search';
+
+const DEFAULT_MAX_PRICE = 7000000;
+
+function createEmptyFilters(): CustomerProductFilter {
+  return {
+    search: '',
+    minPrice: null,
+    maxPrice: null,
+    categoryIds: [],
+    brandIds: [],
+    sortBy: 'rating',
+    order: 'asc',
+  } as CustomerProductFilter;
+}
 
 @Component({
   selector: 'app-products-list',
   standalone: true,
-  imports: [ProductCard, ProductCardSkeleton, IaChat, ProductFilter, CarouselComponent, Button],
+  imports: [
+    MatIconModule,
+    ProductCard,
+    ProductCardSkeleton,
+    IaChat,
+    ProductFilter,
+    CarouselComponent,
+    Button,
+    InputSearch,
+  ],
   templateUrl: './products-list.html',
   styleUrl: './products-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,8 +65,39 @@ export class ProductsList implements OnInit {
 
   currentPage = signal(1); // Empezamos en la página 1
   showFilter = signal(true);
-  currentFilters = signal<CustomerProductFilter | null>(null);
+  // Al cargar por primera vez no hay filtros aplicados
+  currentFilters = signal<CustomerProductFilter>(createEmptyFilters());
   carouselProducts = signal<Product[]>([]);
+
+  // Cuenta cuántos criterios de filtro están activos (precio, categorías, marcas, rating).
+  // En la carga inicial vale 0.
+  // Escribir en input-search (`search`) NO suma al contador del ícono de filtro.
+  readonly activeFiltersCount = computed<number>(() => {
+    const filters = this.currentFilters();
+    let count = 0;
+
+    const hasMinPrice =
+      filters.minPrice !== null && filters.minPrice !== undefined && filters.minPrice > 0;
+    const hasMaxPrice =
+      filters.maxPrice !== null &&
+      filters.maxPrice !== undefined &&
+      filters.maxPrice < DEFAULT_MAX_PRICE;
+
+    if (hasMinPrice || hasMaxPrice) {
+      count++;
+    }
+    if ((filters.categoryIds?.length ?? 0) > 0) {
+      count++;
+    }
+    if ((filters.brandIds?.length ?? 0) > 0) {
+      count++;
+    }
+    if (filters.minRating !== null && filters.minRating !== undefined) {
+      count++;
+    }
+
+    return count;
+  });
 
   readonly productStore = inject(ProductStore);
   iaChatService = inject(IaChatService);
@@ -58,6 +114,13 @@ export class ProductsList implements OnInit {
   }));
 
   constructor() {
+    // Dispara la búsqueda inicial sin filtros aplicados (página 1)
+    this.productStore.searchProducts({
+      filters: this.currentFilters(),
+      page: 1,
+      size: this.pageSize,
+    });
+
     this._loadProducts();
     //this._loadCarouselProducts();
   }
@@ -78,6 +141,19 @@ export class ProductsList implements OnInit {
       content:
         'Explora nuestra amplia variedad de productos de la mejor calidad. Encuentra lo que buscas al mejor precio.',
     });
+  }
+
+  /**
+   * Recibe el texto emitido por input-search, lo fusiona con los filtros actuales
+   * y lo envía a handleFilter().
+   */
+  onSearchChanged(searchText: string): void {
+    const updatedFilters: CustomerProductFilter = {
+      ...this.currentFilters(),
+      search: searchText,
+    };
+
+    this.handleFilter(updatedFilters);
   }
 
   openDetailModal(productId: number): void {
@@ -101,63 +177,22 @@ export class ProductsList implements OnInit {
     this._toastService.show(`El producto se agregó al carrito`, 'success');
   }
 
-  /*   private _loadCarouselProducts() {
-    this._productsService
-      .getProductsPaginated(1, 100)
-      .pipe(
-        map((res) => {
-          const items = res?.items || res || [];
-          // Filtrando productos isActive = true
-          const activeProducts = items.filter((product: Product) => product.isActive === true);
-          const uniqueCategories = new Set<string>();
-          const selectedProducts: Product[] = [];
-          // Buscar variedad por categoría
-          for (const product of activeProducts) {
-            if (product.category && !uniqueCategories.has(product.category)) {
-              uniqueCategories.add(product.category);
-              selectedProducts.push(product);
-              if (selectedProducts.length === 8) break;
-            }
-          }
-          // Respaldo (Fallback): Rellenar si faltan productos
-          if (selectedProducts.length < 4) {
-            for (const product of activeProducts) {
-              if (!selectedProducts.some((p) => p.id === product.id)) {
-                selectedProducts.push(product);
-              }
-              if (selectedProducts.length === 8) break;
-            }
-          }
-          return selectedProducts;
-        }),
-      )
-      .subscribe((selectedProducts) => {
-        this.carouselProducts.set(selectedProducts);
-      });
-  } */
-
   private _loadProducts() {
     toObservable(this._queryState)
       .pipe(
+        // skip(1) evita repetir la carga inicial que ya se disparó en el constructor
+        skip(1),
         // distinctUntilChanged evita que no haga nada si el valor nuevo es igual al anterior
         distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)),
       )
       .subscribe(({ page, filters }) => {
-        this.productStore.searchProducts({
-          filters:
-            filters ||
-            ({
-              search: '',
-              minPrice: null,
-              maxPrice: null,
-              categoryIds: [],
-              brandIds: [],
-              sortBy: 'rating',
-              order: 'asc',
-            } as CustomerProductFilter),
-          page: page,
-          size: this.pageSize,
-        });
+        if (page > 1) {
+          this.productStore.searchProducts({
+            filters,
+            page,
+            size: this.pageSize,
+          });
+        }
       });
   }
 
@@ -168,7 +203,7 @@ export class ProductsList implements OnInit {
     this.productStore.searchProducts({
       filters: filters,
       page: 1,
-      size: 30,
+      size: this.pageSize,
     });
   }
 

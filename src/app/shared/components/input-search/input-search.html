@@ -1,0 +1,27 @@
+<div class="app-input-search">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="app-input-search__field">
+    <mat-icon matPrefix class="app-input-search__icon" aria-hidden="true"> search </mat-icon>
+
+    <input
+      matInput
+      type="search"
+      [value]="searchTerm()"
+      [placeholder]="placeholder()"
+      aria-label="Buscar productos"
+      class="app-input-search__input"
+      (input)="onInputChange($event)"
+    />
+
+    @if (searchTerm().length > 0) {
+      <button
+        matSuffix
+        type="button"
+        class="app-input-search__clear"
+        aria-label="Limpiar búsqueda"
+        (click)="clearSearch()"
+      >
+        <mat-icon aria-hidden="true">close</mat-icon>
+      </button>
+    }
+  </mat-form-field>
+</div>

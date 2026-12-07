@@ -8,6 +8,7 @@
 
 <!-- Botón flotante solo para mobile/tablet -->
 <button
+  type="button"
   [hidden]="showFilter()"
   (click)="showFilter.set(true)"
   class="group bg-primary-color fixed top-32 left-0 z-[100] flex items-center gap-3 rounded-r-2xl border border-l-0 border-gray-200 p-4 text-white hover:pl-6 lg:hidden"
@@ -55,30 +56,52 @@
   <section class="flex flex-1 flex-col p-6" aria-labelledby="products-heading">
     <h2 id="products-heading" class="sr-only">Catálogo de Productos</h2>
 
-    @if (totalProducts() > 0) {
-      <div
-        class="animate-in fade-in slide-in-from-left-2 mb-6 flex items-center gap-2 text-sm font-medium text-gray-500 duration-500"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-4 w-4 text-indigo-500"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+    <!-- Barra superior: Input de búsqueda + Botón de filtros con badge + Contador de resultados -->
+    <div class="mb-6 flex flex-col gap-4 xl:flex-row xl:items-center xl:gap-5">
+      <div class="flex flex-1 items-center gap-3">
+        <div class="flex-1">
+          <app-input-search
+            placeholder="Buscar productos..."
+            (searchChanged)="onSearchChanged($event)"
           />
-        </svg>
-        <span>
-          Se encontraron
-          <span class="font-bold text-indigo-600">{{ totalProducts() }}</span> productos
-        </span>
+        </div>
+
+        <button
+          type="button"
+          class="filter-toggle-btn relative flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[14px] border border-violet-400/45 bg-[#161829] text-slate-200 transition-all duration-200 hover:border-violet-300/80 hover:bg-[#1a1d33] focus-visible:outline-none"
+          aria-label="Alternar panel de filtros"
+          (click)="showFilter.set(!showFilter())"
+        >
+          <mat-icon aria-hidden="true">filter_alt</mat-icon>
+
+          <span
+            class="filter-badge absolute -top-2 -right-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-violet-500 px-1.5 text-xs font-bold text-white shadow-md"
+          >
+            {{ activeFiltersCount() }}
+          </span>
+        </button>
       </div>
-    }
+
+      @if (totalProducts() > 0) {
+        <!-- Raya separadora vertical blanca y más alta (desktop) / horizontal (mobile) -->
+        <span
+          class="h-px w-full bg-white/30 xl:h-10 xl:w-px xl:shrink-0 xl:bg-white/65"
+          aria-hidden="true"
+        ></span>
+
+        <div
+          class="animate-in fade-in slide-in-from-left-2 flex shrink-0 items-center gap-2 text-sm font-medium text-slate-300 duration-500"
+        >
+          <mat-icon class="!h-[20px] !w-[20px] !text-[20px] !text-violet-400" aria-hidden="true">
+            info_outline
+          </mat-icon>
+          <span>
+            Se encontraron
+            <span class="font-bold text-violet-400">{{ totalProducts() }}</span> productos
+          </span>
+        </div>
+      }
+    </div>
 
     @if (!isLoading() && productStore.items().length === 0) {
       <div
@@ -107,7 +130,7 @@
         </h3>
         <p class="mx-auto max-w-md text-base leading-relaxed text-gray-500 lg:text-xl">
           No pudimos encontrar nada que coincida con "<span class="font-semibold text-indigo-600">{{
-            currentFilters()?.search || 'su búsqueda'
+            currentFilters().search || 'su búsqueda'
           }}</span
           >".
           <br />
