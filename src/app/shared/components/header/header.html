@@ -8,7 +8,6 @@
     class="group flex items-center gap-2.5 rounded-xl px-1.5 py-1 text-left transition-colors hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none sm:gap-3"
     aria-label="Ir a la página de inicio de Angular Ecommerce"
   >
-    <!-- Ícono principal-->
     <img
       [src]="'./icons/logo.svg'"
       alt="Logo de Angular Ecommerce - V20"
@@ -28,69 +27,13 @@
     class="actions-container flex items-center gap-1.5 sm:gap-2.5"
     aria-label="Navegation menu and actions"
   >
-    @if (authStore.user()) {
-      <div class="relative inline-block text-left">
-        <button
-          (click)="toggleMenu()"
-          type="button"
-          class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none"
-        >
-          <span class="material-icons text-base text-slate-300">account_circle</span>
-          <span>{{ authStore.user()?.firstName }}</span>
-          <span
-            class="material-icons text-base text-slate-300 transition-transform duration-200"
-            [class.rotate-180]="isMenuOpen()"
-          >
-            expand_more
-          </span>
-        </button>
-
-        @if (isMenuOpen()) {
-          <div
-            class="bg-primary-color absolute right-0 z-[60] mt-2 w-52 origin-top-right overflow-hidden rounded-xl border border-white/15 py-1.5 shadow-2xl"
-          >
-            @if (authStore.user()?.role === 'admin') {
-              <button
-                type="button"
-                (click)="redirectToAdminPanel()"
-                class="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm font-medium text-white transition-colors hover:bg-white/10"
-              >
-                <span class="material-icons text-lg text-slate-300">space_dashboard</span>
-                Dashboard
-              </button>
-            }
-            <button
-              type="button"
-              (click)="redirectToMyPurchases()"
-              class="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              <span class="material-icons text-lg text-slate-300">receipt_long</span>
-              Mis Compras
-            </button>
-            <div class="my-1 border-t border-white/10"></div>
-            <button
-              type="button"
-              (click)="logout()"
-              class="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm font-medium text-red-400 transition-colors hover:bg-red-600/35 hover:text-red-300"
-            >
-              <span class="material-icons text-lg">logout</span>
-              Cerrar Sesión
-            </button>
-          </div>
-        }
-      </div>
-    } @else {
-      <button
-        type="button"
-        (click)="login()"
-        class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none sm:px-3"
-        aria-label="Iniciar sesión"
-        title="Iniciar sesión"
-      >
-        <span class="material-icons text-lg text-slate-300">person</span>
-        <span class="hidden sm:inline">Login</span>
-      </button>
-    }
+    <app-user-menu
+      [user]="authStore.user()"
+      (loginClick)="login()"
+      (logoutClick)="logout()"
+      (navigateAdmin)="redirectToAdminPanel()"
+      (navigatePurchases)="redirectToMyPurchases()"
+    />
 
     <!-- Botón Asistente IA -->
     <button
@@ -107,109 +50,11 @@
       <span class="hidden md:inline">Asistente</span>
     </button>
 
-    <!-- Botón Carrito -->
-    <button
-      mat-icon-button
-      class="cart-button !rounded-xl !border !border-white/10 !bg-white/5 !text-white transition-colors hover:!bg-white/10"
-      [matBadge]="cartService.cart().length"
-      matBadgeColor="warn"
-      [matMenuTriggerFor]="cartMenu"
-      [matBadgeHidden]="cartService.cart().length === 0"
-      aria-label="View shopping cart"
-    >
-      <mat-icon class="!text-white">shopping_cart</mat-icon>
-    </button>
-
-    <mat-menu #cartMenu="matMenu" class="cart-menu-panel">
-      <div class="bg-primary-color w-80 text-white">
-        <!-- Header -->
-        <div class="flex items-center justify-between border-b border-white/10 px-4 py-3">
-          <div class="flex items-center gap-2">
-            <mat-icon class="!h-5 !w-5 !text-lg text-slate-300">shopping_cart</mat-icon>
-            <h3 class="text-sm font-bold tracking-wide text-white uppercase">Carrito</h3>
-          </div>
-          @if (cartService.cart().length > 0) {
-            <span
-              class="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap text-indigo-200 ring-1 ring-indigo-400/30"
-            >
-              {{ cartService.cart().length }}
-              {{ cartService.cart().length === 1 ? 'producto' : 'productos' }}
-            </span>
-          }
-        </div>
-
-        @if (cartService.cart().length === 0) {
-          <!-- Empty state -->
-          <div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
-            <mat-icon class="!h-10 !w-10 !text-4xl text-slate-400">shopping_cart</mat-icon>
-            <p class="text-sm font-medium text-slate-300">Tu carrito está vacío</p>
-          </div>
-        } @else {
-          <!-- Items -->
-          <div class="max-h-80 overflow-x-hidden overflow-y-auto">
-            @for (product of cartService.cart(); track product.id) {
-              <div
-                class="flex w-full items-center border-b border-white/10 transition-colors last:border-b-0 hover:bg-white/5"
-              >
-                <button
-                  type="button"
-                  (click)="redirectToCart()"
-                  class="flex flex-1 items-center gap-3 px-4 py-3 text-left outline-none focus-visible:bg-white/10"
-                >
-                  <div
-                    class="h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg border border-white/10 bg-white p-1"
-                  >
-                    <img
-                      [src]="product.thumbnail"
-                      [alt]="product.title"
-                      class="h-full w-full object-contain"
-                    />
-                  </div>
-
-                  <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span class="truncate text-sm font-semibold text-white">
-                      {{ product.title }}
-                    </span>
-                    <div class="flex items-baseline gap-1.5">
-                      <span class="text-sm font-bold text-white">
-                        {{ product.finalPrice ?? product.price | currency }}
-                      </span>
-                      @if (product.quantity > 1) {
-                        <span class="text-xs text-slate-400">x{{ product.quantity }}</span>
-                      }
-                    </div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  (click)="$event.stopPropagation(); deleteProduct(product.id, $event)"
-                  class="mr-3 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-300 focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:outline-none"
-                  title="Eliminar producto"
-                  aria-label="Eliminar producto"
-                >
-                  <mat-icon class="!h-5 !w-5 !text-lg">delete_outline</mat-icon>
-                </button>
-              </div>
-            }
-          </div>
-
-          <!-- Footer -->
-          <div class="border-t border-white/10 bg-white/[0.02] px-4 py-3">
-            <div class="mb-3 flex items-center justify-between">
-              <span class="text-sm font-medium text-slate-300">Total</span>
-              <span class="text-base font-bold text-white">
-                {{ cartService.totalPrice() | currency }}
-              </span>
-            </div>
-            <app-button
-              (click)="redirectToCart()"
-              [icon]="'shopping_cart'"
-              [label]="'Ver carrito'"
-            ></app-button>
-          </div>
-        }
-      </div>
-    </mat-menu>
+    <app-cart-menu
+      [items]="cartService.cart()"
+      [totalPrice]="cartService.totalPrice()"
+      (removeItem)="deleteProduct($event)"
+      (viewCart)="redirectToCart()"
+    />
   </nav>
 </header>
