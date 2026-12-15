@@ -11,7 +11,7 @@
   <mat-icon class="cart-trigger-icon">shopping_cart</mat-icon>
 </button>
 
-<mat-menu #cartMenu="matMenu" panelClass="app-cart-menu-overlay">
+<mat-menu #cartMenu="matMenu" class="app-cart-menu-overlay">
   <div class="cart-panel">
     <div class="cart-header">
       <div class="cart-header-title">
@@ -73,17 +73,14 @@
 
       <div class="cart-footer">
         <div class="total-row">
-          <span class="total-label">Subtotal estimado</span>
-          <span class="total-value">{{ totalPrice() | currency }}</span>
+          <span class="total-label">Total</span>
+          <span class="total-value">{{ totalPrice() | currency: 'USD' : 'symbol' }}</span>
         </div>
 
-        <div class="footer-action">
-          <app-button
-            [icon]="'shopping_cart'"
-            [label]="'Ver carrito'"
-            (click)="onViewCart()"
-          ></app-button>
-        </div>
+        <button type="button" class="view-cart-btn" (click)="onViewCart()">
+          <mat-icon class="view-cart-icon" aria-hidden="true">shopping_cart</mat-icon>
+          <span>Ver carrito</span>
+        </button>
       </div>
     }
   </div>

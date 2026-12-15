@@ -221,6 +221,71 @@ body {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Estilos del panel del carrito (CartMenuComponent) color, borde etc..
+// ─────────────────────────────────────────────────────────────────────────────
+// Angular Material genera sus propias clases por defecto (por ejemplo
+// .mat-mdc-menu-panel). Esas clases no están en el HTML de mi componente:
+// se renderizan por fuera, en el overlay, y solo se ven desde la consola del
+// navegador. Por eso los estilos del componente no las alcanzan, y la forma
+// "rápida" de pisarlas es ::ng-deep, (se sigue usando) pero está deprecado
+// y Angular piensa eliminarlo.
+//
+// Solución: acá en el styles.scss global se apunta a .mat-mdc-menu-panel
+// (la clase propia de Angular Material) sumada a .app-cart-menu-overlay
+// (la clase que le pongo yo al <mat-menu> del carrito con class="...").
+// Al exigir las dos clases juntas, los estilos solo afectan a este menú y no
+// a los demás mat-menu de la app.
+// Nota: si Angular elimina ::ng-deep, esta es la forma de pisar estilos de Angular Material
+// sin afectar a otros componentes. Y si Angular no lo elimina, esta forma es más limpia
+// que ::ng-deep, porque no hay que ponerlo en cada componente, sino solo en el styles.scss global.
+
+// Importante: si en otro componente hay un mat-menu y quiero que tenga estos mismos estilos
+// de fondo, borde y sombra, le pongo la clase app-cart-menu-overlay al mat-menu de ese componente y listo.
+// ─────────────────────────────────────────────────────────────────────────────
+.mat-mdc-menu-panel.app-cart-menu-overlay {
+  --mat-menu-container-color: #170d38;
+  --mat-menu-container-shape: 1rem;
+
+  max-width: none;
+  min-width: 0;
+  background-image: linear-gradient(180deg, #24135a 0%, #170d38 100%);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  box-shadow: 0 24px 48px -12px rgba(8, 3, 28, 0.85);
+
+  .mat-mdc-menu-content {
+    padding: 0;
+  }
+}
+.mat-mdc-menu-panel.app-cart-menu-overlay {
+  --mat-menu-container-color: #170d38;
+  --mat-menu-container-shape: 1rem;
+
+  max-width: none;
+  min-width: 0;
+  background-image: linear-gradient(180deg, #24135a 0%, #170d38 100%);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  box-shadow: 0 24px 48px -12px rgba(8, 3, 28, 0.85);
+
+  .mat-mdc-menu-content {
+    padding: 0;
+  }
+}
+.mat-mdc-menu-panel.app-cart-menu-overlay {
+  --mat-menu-container-color: #170d38;
+  --mat-menu-container-shape: 1rem;
+
+  max-width: none;
+  min-width: 0;
+  background-image: linear-gradient(180deg, #24135a 0%, #170d38 100%);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  box-shadow: 0 24px 48px -12px rgba(8, 3, 28, 0.85);
+
+  .mat-mdc-menu-content {
+    padding: 0;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Estilo global limpio para hacer más fino el scroll de las tablas de PrimeNG
 // ─────────────────────────────────────────────────────────────────────────────
 .p-datatable-table-container {
