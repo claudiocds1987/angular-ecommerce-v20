@@ -1,0 +1,59 @@
+@if (user(); as currentUser) {
+  <div class="user-menu-wrapper">
+    <button
+      type="button"
+      class="trigger-btn"
+      [attr.aria-expanded]="isMenuOpen()"
+      (click)="toggleMenu()"
+    >
+      <span class="material-icons icon-muted" aria-hidden="true">account_circle</span>
+      <span>{{ currentUser.firstName }}</span>
+      <span
+        class="material-icons icon-muted chevron"
+        [class.chevron--open]="isMenuOpen()"
+        aria-hidden="true"
+      >
+        expand_more
+      </span>
+    </button>
+
+    @if (isMenuOpen()) {
+      <div class="dropdown-panel" role="menu">
+        @if (currentUser.role === 'admin') {
+          <button type="button" role="menuitem" class="menu-item" (click)="onNavigateAdmin()">
+            <span class="material-icons icon-muted" aria-hidden="true">space_dashboard</span>
+            <span>Dashboard</span>
+          </button>
+        }
+
+        <button type="button" role="menuitem" class="menu-item" (click)="onNavigatePurchases()">
+          <span class="material-icons icon-muted" aria-hidden="true">receipt_long</span>
+          <span>Mis Compras</span>
+        </button>
+
+        <div class="divider" role="separator"></div>
+
+        <button
+          type="button"
+          role="menuitem"
+          class="menu-item menu-item--danger"
+          (click)="onLogout()"
+        >
+          <span class="material-icons" aria-hidden="true">logout</span>
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    }
+  </div>
+} @else {
+  <button
+    type="button"
+    class="trigger-btn"
+    aria-label="Iniciar sesión"
+    title="Iniciar sesión"
+    (click)="loginClick.emit()"
+  >
+    <span class="material-icons icon-muted" aria-hidden="true">person</span>
+    <span class="login-label">Login</span>
+  </button>
+}

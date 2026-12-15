@@ -1,0 +1,90 @@
+<button
+  mat-icon-button
+  type="button"
+  class="cart-trigger"
+  [matBadge]="itemCount()"
+  matBadgeColor="warn"
+  [matMenuTriggerFor]="cartMenu"
+  [matBadgeHidden]="itemCount() === 0"
+  aria-label="View shopping cart"
+>
+  <mat-icon class="cart-trigger-icon">shopping_cart</mat-icon>
+</button>
+
+<mat-menu #cartMenu="matMenu" panelClass="app-cart-menu-overlay">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <div class="cart-header-title">
+        <span class="header-icon-wrap" aria-hidden="true">
+          <mat-icon class="header-icon">shopping_cart</mat-icon>
+        </span>
+        <h3>Carrito</h3>
+      </div>
+
+      @if (itemCount() > 0) {
+        <span class="count-badge">
+          {{ itemCount() }} {{ itemCount() === 1 ? 'producto' : 'productos' }}
+        </span>
+      }
+    </div>
+
+    @if (items().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon-wrap" aria-hidden="true">
+          <mat-icon class="empty-icon">shopping_bag</mat-icon>
+        </div>
+        <p class="empty-title">Tu carrito está vacío</p>
+        <span class="empty-subtitle">Agregá productos para verlos acá</span>
+      </div>
+    } @else {
+      <div class="items-list">
+        @for (product of items(); track product.id) {
+          <div class="item-row">
+            <button type="button" class="item-main-btn" (click)="onViewCart()">
+              <div class="thumb-box">
+                <img [src]="product.thumbnail" [alt]="product.title" class="thumb-img" />
+              </div>
+
+              <div class="item-info">
+                <span class="item-title">{{ product.title }}</span>
+                <div class="price-row">
+                  <span class="item-price">
+                    {{ product.finalPrice ?? product.price | currency }}
+                  </span>
+                  @if (product.quantity > 1) {
+                    <span class="item-qty">× {{ product.quantity }}</span>
+                  }
+                </div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="delete-btn"
+              title="Eliminar producto"
+              aria-label="Eliminar producto"
+              (click)="onDeleteProduct(product.id, $event)"
+            >
+              <mat-icon class="delete-icon">delete_outline</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="cart-footer">
+        <div class="total-row">
+          <span class="total-label">Subtotal estimado</span>
+          <span class="total-value">{{ totalPrice() | currency }}</span>
+        </div>
+
+        <div class="footer-action">
+          <app-button
+            [icon]="'shopping_cart'"
+            [label]="'Ver carrito'"
+            (click)="onViewCart()"
+          ></app-button>
+        </div>
+      </div>
+    }
+  </div>
+</mat-menu>
