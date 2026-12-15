@@ -231,7 +231,7 @@ body {
 // y Angular piensa eliminarlo.
 //
 // Solución: acá en el styles.scss global se apunta a .mat-mdc-menu-panel
-// (la clase propia de Angular Material) sumada a .app-cart-menu-overlay
+// (la clase propia de Angular Material que usa para un mat-menu) sumada a .app-cart-menu-overlay
 // (la clase que le pongo yo al <mat-menu> del carrito con class="...").
 // Al exigir las dos clases juntas, los estilos solo afectan a este menú y no
 // a los demás mat-menu de la app.
