@@ -1,0 +1,86 @@
+<div class="paso-carrito p-4 lg:p-5">
+  <!-- Encabezado del paso -->
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex min-w-0 items-center gap-3">
+      <div
+        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 shadow-sm"
+      >
+        <mat-icon>shopping_cart</mat-icon>
+      </div>
+
+      <div class="min-w-0">
+        <h3 class="text-lg font-extrabold text-slate-900 sm:text-xl">Revisa tus artículos</h3>
+
+        <p class="mt-1 text-xs text-slate-500 sm:text-sm">
+          Verifica los productos, cantidades y el total de tu compra.
+        </p>
+      </div>
+    </div>
+
+    <span class="rounded-full bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700">
+      {{ items().length }}
+      productos
+    </span>
+  </div>
+
+  <!-- Listado de productos -->
+  <div
+    class="lista-carrito flex min-h-0 flex-col gap-3 overflow-x-hidden overflow-y-auto overscroll-y-contain pr-2"
+  >
+    @for (item of items(); track item.id) {
+      <app-cart-item [item]="item"></app-cart-item>
+    } @empty {
+      <!-- Carrito vacío -->
+      <div
+        class="animate-fadeIn flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-12 text-center"
+      >
+        <div
+          class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-blue-400"
+        >
+          <mat-icon class="!h-10 !w-10 !text-[40px]"> remove_shopping_cart </mat-icon>
+        </div>
+
+        <span class="text-base font-bold text-slate-700">
+          Tu carrito está completamente vacío
+        </span>
+
+        <p class="mt-2 max-w-sm text-sm text-slate-500">
+          Agrega productos para poder continuar con la compra.
+        </p>
+      </div>
+    }
+  </div>
+
+  <!-- Resumen del carrito -->
+  <div
+    class="resumen-carrito mt-4 flex items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 via-blue-50 to-blue-100 p-3"
+  >
+    <div class="flex min-w-0 items-center gap-3">
+      <div
+        class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm sm:flex"
+      >
+        <mat-icon>sell</mat-icon>
+      </div>
+
+      <div class="min-w-0">
+        <span class="block text-xs font-medium text-slate-600"> Total parcial </span>
+
+        <span
+          class="block text-xl font-black tracking-tight break-words text-slate-900 sm:text-2xl"
+        >
+          ${{ totalPrice() | number: '1.2-2' }}
+        </span>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      (click)="onNextStep()"
+      [disabled]="items().length === 0"
+      class="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 hover:shadow-blue-600/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:flex-none"
+    >
+      <span>Continuar<span class="hidden sm:inline"> con el Envío</span></span>
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+</div>

@@ -80,8 +80,8 @@
 
 @media (min-width: 768px) and (min-height: 650px) {
   .checkout-page {
-    /* alto del navbar + alto del footer */
-    --alto-fuera: 10.75rem;
+    /* alto del navbar + alto del footer + respiración inferior */
+    --alto-fuera: 13rem;
     height: calc(100dvh - var(--alto-fuera));
     display: flex;
     flex-direction: column;
@@ -106,24 +106,38 @@
     padding-block: 8px;
   }
 
+  /* Material envuelve el contenido de cada paso en .mat-horizontal-stepper-content */
   .checkout-stepper.mat-stepper-horizontal
     .mat-horizontal-content-container
     > .mat-horizontal-stepper-content.mat-horizontal-stepper-content-current {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* El host del Paso 1 debe estirarse para que .paso-carrito use height: 100% */
+  .checkout-stepper.mat-stepper-horizontal
+    .mat-horizontal-content-container
+    > .mat-horizontal-stepper-content.mat-horizontal-stepper-content-current
+    > app-checkout-cart-step {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Pasos 2 y 3: scroll vertical propio si el contenido supera el alto */
+  .checkout-stepper.mat-stepper-horizontal
+    .mat-horizontal-content-container
+    > .mat-horizontal-stepper-content.mat-horizontal-stepper-content-current
+    > :is(app-checkout-shipping-step, app-checkout-summary-step) {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-  }
-
-  .paso-carrito {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .paso-carrito .lista-carrito {
-    flex: 1;
-    min-height: 120px;
-    max-height: none;
   }
 }
 
@@ -136,18 +150,6 @@
   .checkout-stepper.mat-stepper-horizontal,
   .checkout-stepper .mat-horizontal-content-container {
     overflow: clip;
-  }
-
-  .paso-carrito .lista-carrito {
-    max-height: none;
-    overflow: visible;
-  }
-
-  .paso-carrito .resumen-carrito {
-    position: sticky;
-    bottom: 0.5rem;
-    z-index: 5;
-    box-shadow: 0 -4px 16px rgb(15 23 42 / 12%);
   }
 }
 
