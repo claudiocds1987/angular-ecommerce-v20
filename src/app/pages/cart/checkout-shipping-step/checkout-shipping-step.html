@@ -1,0 +1,141 @@
+<div class="p-4 sm:p-6 lg:p-8">
+  <!-- Encabezado -->
+  <div class="mb-8 flex items-center gap-3">
+    <div
+      class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 shadow-sm"
+    >
+      <mat-icon>local_shipping</mat-icon>
+    </div>
+
+    <div class="min-w-0">
+      <h3 class="text-lg font-extrabold text-slate-900 sm:text-xl">Datos de entrega</h3>
+
+      <p class="mt-1 text-xs text-slate-500 sm:text-sm">
+        Ingresa la información para el envío de tu compra.
+      </p>
+    </div>
+  </div>
+
+  <!-- Formulario -->
+  <form [formGroup]="form()" class="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2">
+    <!-- Nombre completo -->
+    <mat-form-field appearance="outline" class="w-full min-w-0">
+      <mat-label>Nombre Completo</mat-label>
+      <mat-icon matPrefix class="mr-2 text-slate-400"> person </mat-icon>
+      <input
+        matInput
+        type="text"
+        formControlName="customerName"
+        placeholder="Ej: Claudio Test"
+        autocomplete="name"
+      />
+      <mat-error>
+        <app-form-field-error [control]="form().get('customerName')" />
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Correo electrónico -->
+    <mat-form-field appearance="outline" class="w-full min-w-0">
+      <mat-label>Correo Electrónico</mat-label>
+      <mat-icon matPrefix class="mr-2 text-slate-400"> mail </mat-icon>
+      <input
+        matInput
+        type="email"
+        formControlName="customerEmail"
+        placeholder="Ej: comprador@test.com"
+        autocomplete="email"
+      />
+      <mat-error>
+        <app-form-field-error [control]="form().get('customerEmail')" />
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Teléfono -->
+    <mat-form-field appearance="outline" class="w-full min-w-0">
+      <mat-label>Teléfono de Contacto</mat-label>
+      <mat-icon matPrefix class="mr-2 text-slate-400"> call </mat-icon>
+      <input
+        matInput
+        type="tel"
+        formControlName="customerPhone"
+        placeholder="Ej: +541123456789"
+        autocomplete="tel"
+      />
+      <mat-error>
+        <app-form-field-error [control]="form().get('customerPhone')" />
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Dirección -->
+    <mat-form-field appearance="outline" class="w-full min-w-0">
+      <mat-label>Dirección de Entrega</mat-label>
+      <mat-icon matPrefix class="mr-2 text-slate-400"> location_on </mat-icon>
+      <input
+        matInput
+        type="text"
+        formControlName="shippingAddress"
+        placeholder="Ej: Av. Siempreviva 742"
+        autocomplete="street-address"
+      />
+      <mat-error>
+        <app-form-field-error [control]="form().get('shippingAddress')" />
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Ciudad -->
+    <mat-form-field appearance="outline" class="w-full min-w-0">
+      <mat-label>Ciudad / Localidad</mat-label>
+      <mat-icon matPrefix class="mr-2 text-slate-400"> location_city </mat-icon>
+      <input
+        matInput
+        type="text"
+        formControlName="shippingCity"
+        placeholder="Ej: San Fernando"
+        autocomplete="address-level2"
+      />
+      <mat-error>
+        <app-form-field-error [control]="form().get('shippingCity')" />
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Código postal -->
+    <mat-form-field appearance="outline" class="w-full min-w-0">
+      <mat-label>Código Postal</mat-label>
+      <mat-icon matPrefix class="mr-2 text-slate-400"> markunread_mailbox </mat-icon>
+      <input
+        matInput
+        type="text"
+        formControlName="shippingZipCode"
+        placeholder="Ej: 1646"
+        autocomplete="postal-code"
+      />
+      <mat-error>
+        <app-form-field-error [control]="form().get('shippingZipCode')" />
+      </mat-error>
+    </mat-form-field>
+  </form>
+
+  <!-- Navegación -->
+  <div
+    class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <button
+      type="button"
+      (click)="onPrevStep()"
+      class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50 sm:w-auto"
+    >
+      <mat-icon>arrow_back</mat-icon>
+      Volver al Carrito
+    </button>
+
+    <button
+      type="button"
+      (click)="onNextStep()"
+      [disabled]="form().invalid"
+      class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+    >
+      Revisar Pedido
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+</div>

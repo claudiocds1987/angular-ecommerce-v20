@@ -1,0 +1,227 @@
+<div class="p-4 sm:p-6 lg:p-8">
+  <!-- Encabezado -->
+  <div class="mb-8 flex items-center gap-3">
+    <div
+      class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-green-50 text-green-600 shadow-sm"
+    >
+      <mat-icon>task_alt</mat-icon>
+    </div>
+
+    <div class="min-w-0">
+      <h3 class="text-lg font-extrabold text-slate-900 sm:text-xl">
+        Resumen y Confirmación de tu Compra
+      </h3>
+
+      <p class="mt-1 text-xs text-slate-500 sm:text-sm">
+        Revisa los datos y confirma tu pedido para finalizar la compra.
+      </p>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+    <!-- Información del pedido -->
+    <div class="flex min-w-0 flex-col gap-5 lg:col-span-2">
+      <!-- Datos del destinatario -->
+      <div class="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <div
+              class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600"
+            >
+              <mat-icon>person</mat-icon>
+            </div>
+            <h4 class="text-sm font-extrabold text-slate-900">Datos del destinatario</h4>
+          </div>
+
+          <button
+            type="button"
+            (click)="onEditShipping()"
+            class="flex items-center gap-1 text-xs font-bold text-blue-600 transition-colors hover:text-blue-800"
+          >
+            <mat-icon class="!h-4 !w-4 !text-base"> edit </mat-icon>
+            Editar
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
+          <p class="min-w-0 break-words text-slate-700">
+            <span class="font-medium text-slate-500">Nombre:</span>
+            <span class="font-semibold">
+              {{ shippingData().customerName }}
+            </span>
+          </p>
+
+          <p class="min-w-0 break-words text-slate-700">
+            <span class="font-medium text-slate-500">Email:</span>
+            <span class="font-semibold">
+              {{ shippingData().customerEmail }}
+            </span>
+          </p>
+
+          <p class="min-w-0 break-words text-slate-700">
+            <span class="font-medium text-slate-500">Teléfono:</span>
+            <span class="font-semibold">
+              {{ shippingData().customerPhone }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Dirección de envío -->
+      <div class="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <div
+              class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600"
+            >
+              <mat-icon>location_on</mat-icon>
+            </div>
+            <h4 class="text-sm font-extrabold text-slate-900">Dirección de envío</h4>
+          </div>
+
+          <button
+            type="button"
+            (click)="onEditShipping()"
+            class="flex items-center gap-1 text-xs font-bold text-blue-600 transition-colors hover:text-blue-800"
+          >
+            <mat-icon class="!h-4 !w-4 !text-base"> edit </mat-icon>
+            Editar
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-2 text-sm">
+          <p class="break-words text-slate-700">
+            <span class="font-medium text-slate-500">Domicilio:</span>
+            <span class="font-semibold">
+              {{ shippingData().shippingAddress }}
+            </span>
+          </p>
+
+          <p class="break-words text-slate-700">
+            <span class="font-medium text-slate-500">Ciudad:</span>
+            <span class="font-semibold">
+              {{ shippingData().shippingCity }}
+            </span>
+          </p>
+
+          <p class="break-words text-slate-700">
+            <span class="font-medium text-slate-500">Código Postal:</span>
+            <span class="font-semibold">
+              {{ shippingData().shippingZipCode }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Artículos a comprar -->
+      <div class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-4 flex items-center gap-2">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600"
+          >
+            <mat-icon>shopping_cart</mat-icon>
+          </div>
+
+          <h4 class="text-sm font-extrabold text-slate-900">
+            Artículos a comprar ({{ items().length }})
+          </h4>
+        </div>
+
+        <div class="flex flex-col">
+          @for (item of itemsWithSubtotal(); track item.id) {
+            <div
+              class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-slate-100 py-3 text-sm last:border-none"
+            >
+              <div class="min-w-0">
+                <span class="block font-bold break-words text-slate-800">
+                  {{ item.title }}
+                </span>
+
+                <span class="text-xs font-medium text-slate-400">
+                  Cantidad: {{ item.quantity }}
+                </span>
+              </div>
+
+              <span class="text-right font-extrabold text-blue-600">
+                ${{ item.lineTotal | number: '1.2-2' }}
+              </span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Detalle del pago -->
+    <div class="w-full min-w-0 lg:col-span-1">
+      <div
+        class="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-blue-50 p-4 shadow-lg sm:p-5 lg:sticky lg:top-4"
+      >
+        <div class="flex items-center gap-2">
+          <mat-icon class="text-blue-600"> credit_card </mat-icon>
+          <h4 class="text-sm font-extrabold text-slate-900">Detalle del pago</h4>
+        </div>
+
+        <!-- Subtotal -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4"
+        >
+          <span class="text-xs font-medium text-slate-500"> Subtotal productos: </span>
+
+          <span class="text-sm font-bold text-slate-800">
+            ${{ subtotal() | number: '1.2-2' }}
+          </span>
+        </div>
+
+        <!-- Envío -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4"
+        >
+          <span class="text-xs font-medium text-slate-500"> Costo de Envío: </span>
+
+          <span class="text-xs font-extrabold text-green-600 uppercase"> ¡Gratis! </span>
+        </div>
+
+        <!-- Total -->
+        <div class="flex flex-col gap-2">
+          <span class="text-sm font-bold text-slate-900"> Total neto </span>
+
+          <span
+            class="text-2xl font-black tracking-tight break-words text-blue-600 sm:text-3xl lg:text-2xl xl:text-3xl"
+          >
+            ${{ subtotal() | number: '1.2-2' }}
+          </span>
+        </div>
+
+        <!-- Comprar -->
+        <button
+          type="button"
+          (click)="onConfirmPurchase()"
+          [disabled]="!canBuy() || isSubmitting()"
+          class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <mat-icon>lock</mat-icon>
+          {{ isSubmitting() ? 'Procesando...' : 'Comprar' }}
+        </button>
+
+        <!-- Seguridad -->
+        <div class="flex items-center justify-center gap-2 text-xs text-slate-500">
+          <mat-icon class="text-green-600"> verified_user </mat-icon>
+          <span>Compra protegida</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación -->
+  <div class="mt-8 border-t border-slate-100 pt-6">
+    <button
+      type="button"
+      (click)="onPrevStep()"
+      class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50 sm:w-auto"
+    >
+      <mat-icon>arrow_back</mat-icon>
+      Modificar Envío
+    </button>
+  </div>
+</div>
