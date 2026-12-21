@@ -1,0 +1,159 @@
+/* ================================================= */
+/* CHECKOUT STEPPER */
+/* ================================================= */
+
+.checkout-stepper {
+  --mat-stepper-container-color: #ffffff;
+  --mat-stepper-header-icon-background-color: #e2e8f0;
+  --mat-stepper-header-icon-foreground-color: #64748b;
+  --mat-stepper-header-selected-state-icon-background-color: #2563eb;
+  --mat-stepper-header-selected-state-icon-foreground-color: #ffffff;
+  --mat-stepper-header-done-state-icon-background-color: #2563eb;
+  --mat-stepper-header-done-state-icon-foreground-color: #ffffff;
+  --mat-stepper-header-edit-state-icon-background-color: #2563eb;
+  --mat-stepper-header-edit-state-icon-foreground-color: #ffffff;
+}
+
+.checkout-stepper .mat-horizontal-stepper-header-container {
+  padding: 20px 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.checkout-stepper .mat-step-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.checkout-stepper .mat-step-icon .mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.checkout-stepper .mat-step-header[aria-selected='true'] .mat-step-icon {
+  box-shadow: 0 4px 12px rgb(37 99 235 / 25%);
+}
+
+.checkout-stepper .mat-stepper-horizontal-line {
+  border-top-color: #cbd5e1;
+}
+
+.checkout-stepper .mat-horizontal-content-container {
+  padding: 0;
+}
+
+/* ================================================= */
+/* MÓVIL */
+/* ================================================= */
+
+@media (max-width: 639px) {
+  .checkout-stepper .mat-horizontal-stepper-header-container {
+    padding: 12px 6px;
+  }
+
+  .checkout-stepper .mat-horizontal-stepper-header {
+    padding: 0 4px;
+    min-width: 0;
+  }
+
+  .checkout-stepper .mat-step-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .checkout-stepper .mat-step-icon .mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .checkout-stepper .mat-stepper-horizontal-line {
+    min-width: 4px;
+    margin: 0 2px;
+  }
+}
+
+/* ================================================= */
+/* AJUSTE A LA ALTURA DE LA PANTALLA */
+/* ================================================= */
+
+@media (min-width: 768px) and (min-height: 650px) {
+  .checkout-page {
+    /* alto del navbar + alto del footer */
+    --alto-fuera: 10.75rem;
+    height: calc(100dvh - var(--alto-fuera));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .checkout-body,
+  .checkout-stepper.mat-stepper-horizontal,
+  .checkout-stepper .mat-horizontal-stepper-wrapper,
+  .checkout-stepper .mat-horizontal-content-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .checkout-stepper {
+    --mat-stepper-header-height: 56px;
+  }
+
+  .checkout-stepper .mat-horizontal-stepper-header-container {
+    flex: 0 0 auto;
+    padding-block: 8px;
+  }
+
+  .checkout-stepper.mat-stepper-horizontal
+    .mat-horizontal-content-container
+    > .mat-horizontal-stepper-content.mat-horizontal-stepper-content-current {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .paso-carrito {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paso-carrito .lista-carrito {
+    flex: 1;
+    min-height: 120px;
+    max-height: none;
+  }
+}
+
+/* ================================================= */
+/* PANTALLAS CHICAS: un solo scroll y botón fijo */
+/* ================================================= */
+
+@media (max-width: 767px), (max-height: 649px) {
+  /* "clip" recorta igual que "hidden", pero permite usar sticky */
+  .checkout-stepper.mat-stepper-horizontal,
+  .checkout-stepper .mat-horizontal-content-container {
+    overflow: clip;
+  }
+
+  .paso-carrito .lista-carrito {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .paso-carrito .resumen-carrito {
+    position: sticky;
+    bottom: 0.5rem;
+    z-index: 5;
+    box-shadow: 0 -4px 16px rgb(15 23 42 / 12%);
+  }
+}
+
+/* En móvil solo se muestra el nombre del paso actual */
+@media (max-width: 479px) {
+  .checkout-stepper .mat-step-header[aria-selected='false'] .mat-step-label {
+    display: none;
+  }
+}

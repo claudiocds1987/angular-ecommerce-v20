@@ -9,10 +9,11 @@
 import { CartItem } from '@features/products/models/product.model';
 import { CartService } from '@features/checkout/services/cart-service';
 import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-cart-item',
-  imports: [CommonModule],
+  imports: [CommonModule, MatIconModule],
   templateUrl: './cart-item.html',
   styleUrl: './cart-item.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

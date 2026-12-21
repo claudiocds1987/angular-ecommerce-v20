@@ -1,302 +1,546 @@
-<div class="w-full px-4 pt-4 md:px-8 md:pt-8">
-  <app-breadcrumb [items]="breadcrumbItems()"></app-breadcrumb>
-</div>
-<div class="mx-auto max-w-full p-4 pt-0 transition-all duration-300 md:p-8 md:pt-0 lg:max-w-5xl">
-  <h2 class="mb-6 text-3xl font-extrabold tracking-tight text-slate-900">Finalizar Compra</h2>
+<div class="checkout-page">
+  <!-- Breadcrumb -->
+  <div class="w-full px-4 pt-4 md:px-8">
+    <app-breadcrumb [items]="breadcrumbItems()"></app-breadcrumb>
+  </div>
 
-  <mat-stepper
-    #stepper
-    [linear]="true"
-    class="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-xl"
-  >
-    <mat-step [editable]="true" [completed]="cartService.cart().length > 0">
-      <ng-template matStepLabel
-        ><span class="font-bold text-slate-700">Mi Carrito</span></ng-template
-      >
+  <!-- Contenedor principal -->
+  <div class="checkout-body mx-auto w-full max-w-6xl px-3 py-4 sm:px-6 lg:px-8">
+    <!-- Encabezado -->
+    <div class="mb-3">
+      <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+        Finalizar Compra
+      </h2>
 
-      <div class="flex flex-col gap-5 p-6">
-        <h3 class="text-xl font-bold text-slate-800">1. Revisa tus artículos</h3>
+      <p class="mt-1 text-sm text-slate-400">
+        Completa los siguientes pasos para finalizar tu pedido.
+      </p>
+    </div>
 
-        <div class="flex max-h-[30vh] flex-col gap-4 overflow-y-auto pr-2">
-          @for (item of cartService.cart(); track item.id) {
-            <app-cart-item [item]="item"></app-cart-item>
-          } @empty {
-            <div
-              class="animate-fadeIn flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-12 text-slate-400"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="mb-3 h-12 w-12 text-slate-300"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
-                />
-              </svg>
-              <span class="text-base font-bold text-slate-500"
-                >Tu carrito está completamente vacío</span
-              >
-              <p class="mt-1 text-xs text-slate-400">
-                Agrega productos para poder continuar con la compra.
-              </p>
-            </div>
+    <!-- Stepper -->
+    <mat-stepper
+      #stepper
+      [linear]="true"
+      [labelPosition]="'end'"
+      class="checkout-stepper overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-xl sm:rounded-3xl"
+    >
+      <!-- Iconos personalizados del stepper -->
+      <ng-template matStepperIcon="number" let-index="index">
+        @switch (index) {
+          @case (0) {
+            <mat-icon>shopping_cart</mat-icon>
           }
-        </div>
+          @case (1) {
+            <mat-icon>local_shipping</mat-icon>
+          }
+          @case (2) {
+            <mat-icon>task_alt</mat-icon>
+          }
+        }
+      </ng-template>
 
-        <div
-          class="-mx-6 mt-4 -mb-6 flex flex-col items-center justify-between gap-4 border-t border-slate-100 bg-slate-50 p-6 pt-6 sm:flex-row"
-        >
-          <div>
-            <span class="block text-sm font-medium text-slate-500">Total parcial:</span>
-            <span class="text-2xl font-black text-slate-900"
-              >${{ cartService.totalPrice() | number: '1.2-2' }}</span
-            >
-          </div>
+      <ng-template matStepperIcon="edit">
+        <mat-icon>check</mat-icon>
+      </ng-template>
 
-          <app-button
-            [label]="'Continuar con el Envío'"
-            [disabled]="cartService.cart().length === 0"
-            (click)="stepper.next()"
-          ></app-button>
-        </div>
-      </div>
-    </mat-step>
+      <ng-template matStepperIcon="done">
+        <mat-icon>check</mat-icon>
+      </ng-template>
 
-    <mat-step [stepControl]="shippingForm" [editable]="true">
-      <ng-template matStepLabel><span class="font-bold text-slate-700">Envío</span></ng-template>
+      <!-- ================================================= -->
+      <!-- PASO 1: MI CARRITO -->
+      <!-- ================================================= -->
 
-      <div class="p-6">
-        <h3 class="mb-6 text-xl font-bold text-slate-800">2. Datos de entrega</h3>
+      <mat-step [editable]="true" [completed]="cartService.cart().length > 0">
+        <ng-template matStepLabel>
+          <span class="text-xs font-bold sm:text-sm"> Mi Carrito </span>
+        </ng-template>
 
-        <form [formGroup]="shippingForm" class="grid grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-2">
-          <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Nombre Completo</mat-label>
-            <input
-              matInput
-              type="text"
-              formControlName="customerName"
-              placeholder="Ej: Claudio Test"
-            />
-            <mat-error>
-              <app-form-field-error [control]="shippingForm.get('customerName')" />
-            </mat-error>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Correo Electrónico</mat-label>
-            <input
-              matInput
-              type="email"
-              formControlName="customerEmail"
-              placeholder="Ej: comprador@test.com"
-            />
-            <mat-error>
-              <app-form-field-error [control]="shippingForm.get('customerEmail')" />
-            </mat-error>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Teléfono de Contacto</mat-label>
-            <input
-              matInput
-              type="tel"
-              formControlName="customerPhone"
-              placeholder="Ej: +541123456789"
-            />
-            <mat-error>
-              <app-form-field-error [control]="shippingForm.get('customerPhone')" />
-            </mat-error>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Dirección de Entrega</mat-label>
-            <input
-              matInput
-              type="text"
-              formControlName="shippingAddress"
-              placeholder="Ej: Av. Siempreviva 742"
-            />
-            <mat-error>
-              <app-form-field-error [control]="shippingForm.get('shippingAddress')" />
-            </mat-error>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Ciudad / Localidad</mat-label>
-            <input
-              matInput
-              type="text"
-              formControlName="shippingCity"
-              placeholder="Ej: San Fernando"
-            />
-            <mat-error>
-              <app-form-field-error [control]="shippingForm.get('shippingCity')" />
-            </mat-error>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Código Postal</mat-label>
-            <input matInput type="text" formControlName="shippingZipCode" placeholder="Ej: 1646" />
-            <mat-error>
-              <app-form-field-error [control]="shippingForm.get('shippingZipCode')" />
-            </mat-error>
-          </mat-form-field>
-        </form>
-
-        <div
-          class="-mx-6 mt-8 -mb-6 flex items-center justify-between gap-4 border-t border-slate-100 bg-slate-50 p-6 pt-6"
-        >
-          <app-button [label]="'Volver al Carrito'" (click)="stepper.previous()"></app-button>
-          <app-button
-            [label]="'Revisar Pedido'"
-            [disabled]="shippingForm.invalid"
-            (click)="stepper.next()"
-          ></app-button>
-        </div>
-      </div>
-    </mat-step>
-
-    <mat-step>
-      <ng-template matStepLabel
-        ><span class="font-bold text-slate-700">Confirmación</span></ng-template
-      >
-
-      <div class="p-6">
-        <h3 class="mb-6 text-xl font-bold text-slate-800">
-          3. Resumen y Confirmación de tu Compra
-        </h3>
-
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div class="flex flex-col gap-6 lg:col-span-2">
-            <div class="rounded-2xl border border-slate-100 bg-slate-50 p-5 shadow-sm">
-              <h4 class="mb-3 text-sm font-extrabold tracking-wider text-blue-600 uppercase">
-                Datos del Destinatario
-              </h4>
+        <div class="paso-carrito p-4 lg:p-5">
+          <!-- Encabezado del paso -->
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex min-w-0 items-center gap-3">
               <div
-                class="grid grid-cols-1 gap-3 text-sm font-semibold text-slate-700 sm:grid-cols-2"
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 shadow-sm"
               >
-                <p>
-                  <span class="font-medium text-slate-400">Nombre:</span>
-                  {{ shippingForm.get('customerName')?.value }}
-                </p>
-                <p>
-                  <span class="font-medium text-slate-400">Email:</span>
-                  {{ shippingForm.get('customerEmail')?.value }}
-                </p>
-                <p>
-                  <span class="font-medium text-slate-400">Teléfono:</span>
-                  {{ shippingForm.get('customerPhone')?.value }}
+                <mat-icon>shopping_cart</mat-icon>
+              </div>
+
+              <div class="min-w-0">
+                <h3 class="text-lg font-extrabold text-slate-900 sm:text-xl">
+                  Revisa tus artículos
+                </h3>
+
+                <p class="mt-1 text-xs text-slate-500 sm:text-sm">
+                  Verifica los productos, cantidades y el total de tu compra.
                 </p>
               </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-100 bg-slate-50 p-5 shadow-sm">
-              <h4 class="mb-3 text-sm font-extrabold tracking-wider text-blue-600 uppercase">
-                Dirección de Envío
-              </h4>
-              <div class="flex flex-col gap-1 text-sm font-semibold text-slate-700">
-                <p>
-                  <span class="font-medium text-slate-400">Domicilio:</span>
-                  {{ shippingForm.get('shippingAddress')?.value }}
-                </p>
-                <p>
-                  <span class="font-medium text-slate-400">Ciudad:</span>
-                  {{ shippingForm.get('shippingCity')?.value }}
-                </p>
-                <p>
-                  <span class="font-medium text-slate-400">Código Postal:</span>
-                  {{ shippingForm.get('shippingZipCode')?.value }}
-                </p>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-              <h4 class="mb-3 text-sm font-extrabold tracking-wider text-slate-400 uppercase">
-                Artículos a comprar ({{ cartService.cart().length }})
-              </h4>
-              <div class="flex flex-col gap-3">
-                @for (item of cartService.cart(); track item.id) {
-                  <div
-                    class="flex items-center justify-between border-b border-slate-50 p-2 text-sm font-bold last:border-none"
-                  >
-                    <span class="max-w-xs truncate text-slate-800">
-                      {{ item.title }}
-                      <span class="font-medium text-slate-400">x{{ item.quantity }}</span>
-                    </span>
-                    <span class="text-blue-600"
-                      >${{
-                        (item.finalPrice || item.price) * item.quantity | number: '1.2-2'
-                      }}</span
-                    >
-                  </div>
-                }
-              </div>
-            </div>
+            <span class="rounded-full bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700">
+              {{ cartService.cart().length }}
+              productos
+            </span>
           </div>
 
-          <div class="w-full min-w-0 lg:col-span-1">
-            <div
-              class="sticky top-4 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100 p-4 shadow-md md:p-5"
-            >
-              <h4 class="text-xs font-black tracking-wider text-slate-800 uppercase">
-                Detalle del Pago
-              </h4>
+          <!-- Listado de productos -->
+          <div
+            class="lista-carrito flex max-h-[350px] min-h-0 flex-col gap-3 overflow-x-hidden overflow-y-auto overscroll-y-contain pr-2 sm:max-h-[400px] lg:max-h-[450px]"
+          >
+            @for (item of cartService.cart(); track item.id) {
+              <app-cart-item [item]="item"></app-cart-item>
+            } @empty {
+              <!-- Carrito vacío -->
+              <div
+                class="animate-fadeIn flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-12 text-center"
+              >
+                <div
+                  class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-blue-400"
+                >
+                  <mat-icon class="!h-10 !w-10 !text-[40px]"> remove_shopping_cart </mat-icon>
+                </div>
 
-              <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                <span class="text-xs font-medium whitespace-nowrap text-slate-500"
-                  >Subtotal productos:</span
-                >
-                <span class="truncate text-sm font-bold text-slate-700"
-                  >${{ cartService.totalPrice() | number: '1.2-2' }}</span
-                >
+                <span class="text-base font-bold text-slate-700">
+                  Tu carrito está completamente vacío
+                </span>
+
+                <p class="mt-2 max-w-sm text-sm text-slate-500">
+                  Agrega productos para poder continuar con la compra.
+                </p>
+              </div>
+            }
+          </div>
+
+          <!-- Resumen del carrito -->
+          <div
+            class="resumen-carrito mt-4 flex items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 via-blue-50 to-blue-100 p-3"
+          >
+            <div class="flex min-w-0 items-center gap-3">
+              <div
+                class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm sm:flex"
+              >
+                <mat-icon>sell</mat-icon>
               </div>
 
-              <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                <span class="text-xs font-medium whitespace-nowrap text-slate-500"
-                  >Costo de Envío:</span
-                >
-                <span class="shrink-0 text-xs font-extrabold tracking-wide text-green-600 uppercase"
-                  >¡Gratis!</span
-                >
-              </div>
+              <div class="min-w-0">
+                <span class="block text-xs font-medium text-slate-600"> Total parcial </span>
 
-              <div class="flex flex-col gap-1 pt-1">
-                <span class="block text-sm font-bold tracking-wider text-slate-900 uppercase"
-                  >Total Neto</span
-                >
                 <span
-                  class="block text-xl leading-none font-black tracking-tight break-all text-blue-600 sm:text-2xl"
+                  class="block text-xl font-black tracking-tight break-words text-slate-900 sm:text-2xl"
                 >
                   ${{ cartService.totalPrice() | number: '1.2-2' }}
                 </span>
               </div>
-
-              <app-button
-                [label]="'Comprar'"
-                (click)="onBuy()"
-                [disabled]="shippingForm.invalid || cartService.cart().length === 0"
-              >
-              </app-button>
             </div>
+
+            <button
+              type="button"
+              (click)="stepper.next()"
+              [disabled]="cartService.cart().length === 0"
+              class="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 hover:shadow-blue-600/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:flex-none"
+            >
+              <span>Continuar<span class="hidden sm:inline"> con el Envío</span></span>
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
           </div>
         </div>
+      </mat-step>
 
-        <div
-          class="-mx-6 mt-8 -mb-6 flex items-center justify-start gap-4 border-t border-slate-100 bg-slate-50 p-6 pt-6"
-        >
-          <button
-            matStepperPrevious
-            class="rounded-xl border border-slate-200 px-6 py-3 font-bold text-slate-600 transition-colors hover:bg-slate-100"
+      <!-- ================================================= -->
+      <!-- PASO 2: DATOS DE ENTREGA -->
+      <!-- ================================================= -->
+
+      <mat-step [stepControl]="shippingForm" [editable]="true">
+        <ng-template matStepLabel>
+          <span class="text-xs font-bold sm:text-sm"> Envío </span>
+        </ng-template>
+
+        <div class="p-4 sm:p-6 lg:p-8">
+          <!-- Encabezado -->
+          <div class="mb-8 flex items-center gap-3">
+            <div
+              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 shadow-sm"
+            >
+              <mat-icon>local_shipping</mat-icon>
+            </div>
+
+            <div class="min-w-0">
+              <h3 class="text-lg font-extrabold text-slate-900 sm:text-xl">Datos de entrega</h3>
+
+              <p class="mt-1 text-xs text-slate-500 sm:text-sm">
+                Ingresa la información para el envío de tu compra.
+              </p>
+            </div>
+          </div>
+
+          <!-- Formulario -->
+          <form [formGroup]="shippingForm" class="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2">
+            <!-- Nombre completo -->
+            <mat-form-field appearance="outline" class="w-full min-w-0">
+              <mat-label>Nombre Completo</mat-label>
+              <mat-icon matPrefix class="mr-2 text-slate-400"> person </mat-icon>
+              <input
+                matInput
+                type="text"
+                formControlName="customerName"
+                placeholder="Ej: Claudio Test"
+                autocomplete="name"
+              />
+              <mat-error>
+                <app-form-field-error [control]="shippingForm.get('customerName')" />
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Correo electrónico -->
+            <mat-form-field appearance="outline" class="w-full min-w-0">
+              <mat-label>Correo Electrónico</mat-label>
+              <mat-icon matPrefix class="mr-2 text-slate-400"> mail </mat-icon>
+              <input
+                matInput
+                type="email"
+                formControlName="customerEmail"
+                placeholder="Ej: comprador@test.com"
+                autocomplete="email"
+              />
+              <mat-error>
+                <app-form-field-error [control]="shippingForm.get('customerEmail')" />
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Teléfono -->
+            <mat-form-field appearance="outline" class="w-full min-w-0">
+              <mat-label>Teléfono de Contacto</mat-label>
+              <mat-icon matPrefix class="mr-2 text-slate-400"> call </mat-icon>
+              <input
+                matInput
+                type="tel"
+                formControlName="customerPhone"
+                placeholder="Ej: +541123456789"
+                autocomplete="tel"
+              />
+              <mat-error>
+                <app-form-field-error [control]="shippingForm.get('customerPhone')" />
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Dirección -->
+            <mat-form-field appearance="outline" class="w-full min-w-0">
+              <mat-label>Dirección de Entrega</mat-label>
+              <mat-icon matPrefix class="mr-2 text-slate-400"> location_on </mat-icon>
+              <input
+                matInput
+                type="text"
+                formControlName="shippingAddress"
+                placeholder="Ej: Av. Siempreviva 742"
+                autocomplete="street-address"
+              />
+              <mat-error>
+                <app-form-field-error [control]="shippingForm.get('shippingAddress')" />
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Ciudad -->
+            <mat-form-field appearance="outline" class="w-full min-w-0">
+              <mat-label>Ciudad / Localidad</mat-label>
+              <mat-icon matPrefix class="mr-2 text-slate-400"> location_city </mat-icon>
+              <input
+                matInput
+                type="text"
+                formControlName="shippingCity"
+                placeholder="Ej: San Fernando"
+                autocomplete="address-level2"
+              />
+              <mat-error>
+                <app-form-field-error [control]="shippingForm.get('shippingCity')" />
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Código postal -->
+            <mat-form-field appearance="outline" class="w-full min-w-0">
+              <mat-label>Código Postal</mat-label>
+              <mat-icon matPrefix class="mr-2 text-slate-400"> markunread_mailbox </mat-icon>
+              <input
+                matInput
+                type="text"
+                formControlName="shippingZipCode"
+                placeholder="Ej: 1646"
+                autocomplete="postal-code"
+              />
+              <mat-error>
+                <app-form-field-error [control]="shippingForm.get('shippingZipCode')" />
+              </mat-error>
+            </mat-form-field>
+          </form>
+
+          <!-- Navegación -->
+          <div
+            class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between"
           >
-            Modificar Envío
-          </button>
+            <button
+              type="button"
+              (click)="stepper.previous()"
+              class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50 sm:w-auto"
+            >
+              <mat-icon>arrow_back</mat-icon>
+              Volver al Carrito
+            </button>
+
+            <button
+              type="button"
+              (click)="stepper.next()"
+              [disabled]="shippingForm.invalid"
+              class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            >
+              Revisar Pedido
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
         </div>
-      </div>
-    </mat-step>
-  </mat-stepper>
+      </mat-step>
+
+      <!-- ================================================= -->
+      <!-- PASO 3: CONFIRMACIÓN -->
+      <!-- ================================================= -->
+
+      <mat-step>
+        <ng-template matStepLabel>
+          <span class="text-xs font-bold sm:text-sm"> Confirmación </span>
+        </ng-template>
+
+        <div class="p-4 sm:p-6 lg:p-8">
+          <!-- Encabezado -->
+          <div class="mb-8 flex items-center gap-3">
+            <div
+              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-green-50 text-green-600 shadow-sm"
+            >
+              <mat-icon>task_alt</mat-icon>
+            </div>
+
+            <div class="min-w-0">
+              <h3 class="text-lg font-extrabold text-slate-900 sm:text-xl">
+                Resumen y Confirmación de tu Compra
+              </h3>
+
+              <p class="mt-1 text-xs text-slate-500 sm:text-sm">
+                Revisa los datos y confirma tu pedido para finalizar la compra.
+              </p>
+            </div>
+          </div>
+
+          <!-- Contenido principal -->
+          <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+            <!-- Información del pedido -->
+            <div class="flex min-w-0 flex-col gap-5 lg:col-span-2">
+              <!-- Datos del destinatario -->
+              <div
+                class="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-5"
+              >
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600"
+                    >
+                      <mat-icon>person</mat-icon>
+                    </div>
+                    <h4 class="text-sm font-extrabold text-slate-900">Datos del destinatario</h4>
+                  </div>
+
+                  <button
+                    type="button"
+                    (click)="stepper.selectedIndex = 1"
+                    class="flex items-center gap-1 text-xs font-bold text-blue-600 transition-colors hover:text-blue-800"
+                  >
+                    <mat-icon class="!h-4 !w-4 !text-base"> edit </mat-icon>
+                    Editar
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
+                  <p class="min-w-0 break-words text-slate-700">
+                    <span class="font-medium text-slate-500">Nombre:</span>
+                    <span class="font-semibold">
+                      {{ shippingForm.get('customerName')?.value }}
+                    </span>
+                  </p>
+
+                  <p class="min-w-0 break-all text-slate-700">
+                    <span class="font-medium text-slate-500">Email:</span>
+                    <span class="font-semibold">
+                      {{ shippingForm.get('customerEmail')?.value }}
+                    </span>
+                  </p>
+
+                  <p class="min-w-0 break-words text-slate-700">
+                    <span class="font-medium text-slate-500">Teléfono:</span>
+                    <span class="font-semibold">
+                      {{ shippingForm.get('customerPhone')?.value }}
+                    </span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Dirección de envío -->
+              <div
+                class="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-5"
+              >
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600"
+                    >
+                      <mat-icon>location_on</mat-icon>
+                    </div>
+                    <h4 class="text-sm font-extrabold text-slate-900">Dirección de envío</h4>
+                  </div>
+
+                  <button
+                    type="button"
+                    (click)="stepper.selectedIndex = 1"
+                    class="flex items-center gap-1 text-xs font-bold text-blue-600 transition-colors hover:text-blue-800"
+                  >
+                    <mat-icon class="!h-4 !w-4 !text-base"> edit </mat-icon>
+                    Editar
+                  </button>
+                </div>
+
+                <div class="flex flex-col gap-2 text-sm">
+                  <p class="break-words text-slate-700">
+                    <span class="font-medium text-slate-500">Domicilio:</span>
+                    <span class="font-semibold">
+                      {{ shippingForm.get('shippingAddress')?.value }}
+                    </span>
+                  </p>
+
+                  <p class="break-words text-slate-700">
+                    <span class="font-medium text-slate-500">Ciudad:</span>
+                    <span class="font-semibold">
+                      {{ shippingForm.get('shippingCity')?.value }}
+                    </span>
+                  </p>
+
+                  <p class="break-words text-slate-700">
+                    <span class="font-medium text-slate-500">Código Postal:</span>
+                    <span class="font-semibold">
+                      {{ shippingForm.get('shippingZipCode')?.value }}
+                    </span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Artículos a comprar -->
+              <div
+                class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+              >
+                <div class="mb-4 flex items-center gap-2">
+                  <div
+                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600"
+                  >
+                    <mat-icon>shopping_cart</mat-icon>
+                  </div>
+
+                  <h4 class="text-sm font-extrabold text-slate-900">
+                    Artículos a comprar ({{ cartService.cart().length }})
+                  </h4>
+                </div>
+
+                <div class="flex flex-col">
+                  @for (item of cartService.cart(); track item.id) {
+                    <div
+                      class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-slate-100 py-3 text-sm last:border-none"
+                    >
+                      <div class="min-w-0">
+                        <span class="block font-bold break-words text-slate-800">
+                          {{ item.title }}
+                        </span>
+
+                        <span class="text-xs font-medium text-slate-400">
+                          Cantidad: {{ item.quantity }}
+                        </span>
+                      </div>
+
+                      <span class="text-right font-extrabold text-blue-600">
+                        ${{ (item.finalPrice || item.price) * item.quantity | number: '1.2-2' }}
+                      </span>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Detalle del pago -->
+            <div class="w-full min-w-0 lg:col-span-1">
+              <div
+                class="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-blue-50 p-4 shadow-lg sm:p-5 lg:sticky lg:top-4"
+              >
+                <div class="flex items-center gap-2">
+                  <mat-icon class="text-blue-600"> credit_card </mat-icon>
+                  <h4 class="text-sm font-extrabold text-slate-900">Detalle del pago</h4>
+                </div>
+
+                <!-- Subtotal -->
+                <div
+                  class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4"
+                >
+                  <span class="text-xs font-medium text-slate-500"> Subtotal productos: </span>
+
+                  <span class="text-sm font-bold text-slate-800">
+                    ${{ cartService.totalPrice() | number: '1.2-2' }}
+                  </span>
+                </div>
+
+                <!-- Envío -->
+                <div
+                  class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4"
+                >
+                  <span class="text-xs font-medium text-slate-500"> Costo de Envío: </span>
+
+                  <span class="text-xs font-extrabold text-green-600 uppercase"> ¡Gratis! </span>
+                </div>
+
+                <!-- Total -->
+                <div class="flex flex-col gap-2">
+                  <span class="text-sm font-bold text-slate-900"> Total neto </span>
+
+                  <span
+                    class="text-2xl font-black tracking-tight break-words text-blue-600 sm:text-3xl lg:text-2xl xl:text-3xl"
+                  >
+                    ${{ cartService.totalPrice() | number: '1.2-2' }}
+                  </span>
+                </div>
+
+                <!-- Comprar -->
+                <button
+                  type="button"
+                  (click)="onBuy()"
+                  [disabled]="shippingForm.invalid || cartService.cart().length === 0"
+                  class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <mat-icon>lock</mat-icon>
+                  Comprar
+                </button>
+
+                <!-- Seguridad -->
+                <div class="flex items-center justify-center gap-2 text-xs text-slate-500">
+                  <mat-icon class="text-green-600"> verified_user </mat-icon>
+                  <span>Compra protegida</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navegación -->
+          <div class="mt-8 border-t border-slate-100 pt-6">
+            <button
+              type="button"
+              matStepperPrevious
+              class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50 sm:w-auto"
+            >
+              <mat-icon>arrow_back</mat-icon>
+              Modificar Envío
+            </button>
+          </div>
+        </div>
+      </mat-step>
+    </mat-stepper>
+  </div>
 </div>

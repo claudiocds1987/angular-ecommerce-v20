@@ -1,5 +1,12 @@
 // src/app/features/checkout/components/cart/cart.ts
-import { Component, inject, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnInit,
+  OnDestroy,
+  ChangeDetectionStrategy,
+  ViewEncapsulation,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatStepperModule } from '@angular/material/stepper';
@@ -22,6 +29,7 @@ import { signal } from '@angular/core';
 import { CanComponentDeactivate } from '@core/guards/unsaved-changes.guard';
 import { ConfirmDialogService } from '@shared/components/confirm-dialog/confirm-dialog.service';
 import { Button } from '@shared/components/button/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-cart',
@@ -36,10 +44,12 @@ import { Button } from '@shared/components/button/button';
     FormFieldError,
     Button,
     Breadcrumb,
+    MatIconModule,
   ],
   templateUrl: './cart.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './cart.scss',
+  encapsulation: ViewEncapsulation.None,
 })
 export class Cart implements OnInit, OnDestroy, CanComponentDeactivate {
   breadcrumbItems = signal<BreadcrumbItem[]>([
