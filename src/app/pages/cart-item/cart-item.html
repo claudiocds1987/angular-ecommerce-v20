@@ -1,18 +1,25 @@
 <div
-  class="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-4 transition-all hover:shadow-md"
+  class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 transition-all hover:shadow-md sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-4 sm:p-4"
 >
-  <div class="h-20 w-20 flex-shrink-0 rounded-xl border border-slate-100 bg-slate-50">
+  <!-- Imagen del producto -->
+  <div
+    class="col-start-1 row-start-1 h-16 w-16 rounded-xl border border-slate-100 bg-slate-50 sm:h-20 sm:w-20"
+  >
     <img [src]="item().thumbnail" [alt]="item().title" class="h-full w-full object-contain p-2" />
   </div>
 
-  <div class="flex min-w-0 flex-1 flex-col">
-    <span class="truncate text-sm font-bold text-slate-900">{{ item().title }}</span>
+  <!-- Información del producto -->
+  <div class="col-span-2 col-start-2 row-start-1 flex min-w-0 flex-col sm:col-span-1">
+    <span class="truncate text-sm font-bold text-slate-900">
+      {{ item().title }}
+    </span>
 
     <div class="mt-1 flex flex-col">
       @if (item().discountPercentage! > 0) {
         <span class="text-[10px] text-slate-400 line-through">
           {{ item().price | currency }}
         </span>
+
         <span class="text-base font-black text-blue-600">
           {{ item().finalPrice | currency }}
         </span>
@@ -24,8 +31,11 @@
     </div>
   </div>
 
-  <div class="flex flex-col items-center gap-1">
-    <span class="text-[9px] font-bold tracking-wider text-slate-400 uppercase">Cantidad</span>
+  <!-- Selector de cantidad -->
+  <div
+    class="col-span-2 col-start-1 row-start-2 flex flex-col items-start gap-1 sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:items-center"
+  >
+    <span class="text-[9px] font-bold tracking-wider text-slate-400 uppercase"> Cantidad </span>
 
     <div class="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-1">
       <button
@@ -65,9 +75,11 @@
     </div>
   </div>
 
+  <!-- Eliminar producto -->
   <button
+    type="button"
     (click)="onRemoveItem(item().id)"
-    class="group ml-2 p-2 text-slate-300 transition-colors hover:text-red-500"
+    class="group col-start-3 row-start-2 justify-self-end p-2 text-slate-300 transition-colors hover:text-red-500 sm:col-start-4 sm:row-start-1"
     title="Eliminar producto"
   >
     <svg
